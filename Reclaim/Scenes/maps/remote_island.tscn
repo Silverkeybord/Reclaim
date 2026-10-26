@@ -82,6 +82,7 @@ shape = SubResource("ConcavePolygonShape3D_8ty32")
 debug_color = Color(0.91764706, 0, 0.7058824, 1)
 
 [node name="sector_elements" parent="consistant" unique_id=1141916938 node_paths=PackedStringArray("enemy_spawner") instance=ExtResource("3_lr34o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00016498566, 0.01699686, -0.008621216)
 sector_name = "--- Remote Island ---"
 enemy_spawner = NodePath("../enemy_spawner")
 

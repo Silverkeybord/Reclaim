@@ -61,7 +61,7 @@ script = ExtResource("3_b8akh")
 duration = 100
 breathing_room = 5
 spawn_interval = 6.0
-spawn_amount = 4
+spawn_amount = 3
 end_additional_enemy_amount = 5
 spawn_sizes = {
 "big": 0,

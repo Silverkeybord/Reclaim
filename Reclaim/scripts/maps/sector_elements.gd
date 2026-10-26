@@ -69,7 +69,7 @@ func _process(_delta: float) -> void:
 			
 			enemy_spawner.start_sector()
 			
-			set_process(false)
+			set_process(false)	
 			
 		elif sector_element_animation.current_animation == EXTRACTING_ANIMATION:
 			sector_element_animation.play(RESET_ANIMATION)

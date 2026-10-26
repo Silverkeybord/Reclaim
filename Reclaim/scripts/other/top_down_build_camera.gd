@@ -1,7 +1,7 @@
 extends Camera3D
 
 @export_group("Camera Properties")
-@export var max_offset : float = 15.0
+@export var max_offset : float = 20.0
 @export var height : float = 10.0
 @export var build_camera_speed := 25.0
 

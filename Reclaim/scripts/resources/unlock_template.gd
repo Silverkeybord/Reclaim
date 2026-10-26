@@ -21,8 +21,5 @@ const ENUM_STRING_LOOKUP := {
 ## the resource of what is unlocked
 @export var unlock_data : Resource
 
-## the level of the authorisation needed
-@export var authorisation_level : int
-
-## Stat value if is start type
-@export var stat_value : float
+## Stat value when upgraded
+@export var stat_value : int

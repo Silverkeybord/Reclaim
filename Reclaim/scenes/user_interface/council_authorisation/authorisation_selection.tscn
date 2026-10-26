@@ -30,11 +30,26 @@ font = ExtResource("2_4jj56")
 font_size = 20
 font_color = Color(0.49019608, 0.49019608, 0.49019608, 1)
 
-[node name="button" type="Button" unique_id=1469183287 node_paths=PackedStringArray("authorisation_name_lable", "level_icon_hbox", "authorisation_icon_texture_rect")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_57qmd"]
+bg_color = Color(0.3403393, 0.34033933, 0.3403393, 0.4509804)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.9098039, 0.9098039, 0.9098039, 0.12941177)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="button" type="Button" unique_id=1469183287 node_paths=PackedStringArray("authorisation_name_lable", "level_icon_hbox", "authorisation_icon_texture_rect", "overlay")]
 custom_minimum_size = Vector2(410, 100)
 custom_maximum_size = Vector2(410, 100)
 offset_right = 400.0
 offset_bottom = 100.0
+offset_transform_enabled = true
 focus_mode = 0
 theme_override_styles/normal = SubResource("StyleBoxFlat_yf5fn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_yf5fn")
@@ -45,6 +60,8 @@ level_cell_scene = ExtResource("3_dnqs7")
 authorisation_name_lable = NodePath("MarginContainer/HBoxContainer/PanelContainer2/authorisation_name")
 level_icon_hbox = NodePath("MarginContainer/HBoxContainer/PanelContainer2/level_icons_hbox")
 authorisation_icon_texture_rect = NodePath("MarginContainer/HBoxContainer/MarginContainer/icon_image")
+scale_target = 1.01
+overlay = NodePath("hover_overlay")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=918588694]
 layout_mode = 0
@@ -103,4 +120,30 @@ layout_mode = 2
 mouse_filter = 2
 texture = ExtResource("5_hm52i")
 
+[node name="cant_auth_overlay" type="Panel" parent="." unique_id=754245748]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_57qmd")
+metadata/_edit_use_anchors_ = true
+
+[node name="hover_overlay" type="Panel" parent="." unique_id=1581433442]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g4v7s")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="pressed" from="." to="." method="_on_pressed"]

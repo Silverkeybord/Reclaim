@@ -2,9 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c0fqj12n3ingc" path="res://scripts/interactable/authorisation_table.gd" id="1_k6dfx"]
 [ext_resource type="PackedScene" uid="uid://btapb6g6amaaw" path="res://scenes/user_interface/council_authorisation/council_authorisation_ui.tscn" id="2_p1hqp"]
-
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_2ub6x"]
-data = PackedVector3Array(-1.5, 1, 1, 1.5, 1, 1, -1.5, -1, 1, 1.5, 1, 1, 1.5, -1, 1, -1.5, -1, 1, 1.5, 1, -1, -1.5, 1, -1, 1.5, -1, -1, -1.5, 1, -1, -1.5, -1, -1, 1.5, -1, -1, 1.5, 1, 1, 1.5, 1, -1, 1.5, -1, 1, 1.5, 1, -1, 1.5, -1, -1, 1.5, -1, 1, -1.5, 1, -1, -1.5, 1, 1, -1.5, -1, -1, -1.5, 1, 1, -1.5, -1, 1, -1.5, -1, -1, 1.5, 1, 1, -1.5, 1, 1, 1.5, 1, -1, -1.5, 1, 1, -1.5, 1, -1, 1.5, 1, -1, -1.5, -1, 1, 1.5, -1, 1, -1.5, -1, -1, 1.5, -1, 1, 1.5, -1, -1, -1.5, -1, -1)
+[ext_resource type="PackedScene" uid="uid://cxc833ufafh5n" path="res://3d_assets/interactables/authorisation_table.glb" id="3_p1hqp"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_sht5i"]
 size = Vector3(3, 2, 2)
@@ -12,20 +10,41 @@ size = Vector3(3, 2, 2)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gmvgx"]
 albedo_color = Color(0.25181645, 0.99999994, 0.955208, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_us80s"]
+size = Vector3(3, 1.1734543, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_g1gf4"]
+size = Vector3(2.8, 2.41, 0.385)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_diiah"]
+size = Vector3(2.8, 0.444, 0.5)
+
 [node name="research_table" type="StaticBody3D" unique_id=1786656130 node_paths=PackedStringArray("authorisation_ui") groups=["interactable"]]
 collision_layer = 17
 collision_mask = 17
 script = ExtResource("1_k6dfx")
 authorisation_ui = NodePath("CouncilAuthorisation")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1732224634]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("ConcavePolygonShape3D_2ub6x")
-
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1778001708]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 1, 0)
+visible = false
 mesh = SubResource("BoxMesh_sht5i")
 surface_material_override/0 = SubResource("StandardMaterial3D_gmvgx")
 
 [node name="CouncilAuthorisation" parent="." unique_id=2078735524 instance=ExtResource("2_p1hqp")]
 is_storage = null
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=44972276]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0.8541813, 0)
+shape = SubResource("BoxShape3D_us80s")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1036719182]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 4.214, -1.2500845)
+shape = SubResource("BoxShape3D_g1gf4")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="." unique_id=515065827]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 2.068749, -1.1206596)
+shape = SubResource("BoxShape3D_diiah")
+
+[node name="authorisation_table" parent="." unique_id=24056221 instance=ExtResource("3_p1hqp")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)

@@ -1,6 +1,9 @@
 class_name CouncilAuthorisation
 extends UserInterfaceMenu
 
+# Errors
+const NO_LEVEL_CONFIG := "No auth level config : %s"
+
 const SHOW_POS := Vector2(0, 0)
 const HIDE_POS := Vector2(0, -720)
 
@@ -26,6 +29,7 @@ const NA_DETAILS_TEXT := "Details"
 
 @export var ui_root : Control
 @export var selection_vbox : VBoxContainer
+@export var auth_ship_tier : AuthorisationData
 
 @export_group("Authorisation Details")
 @export var requirments_hflow : HFlowContainer
@@ -36,6 +40,7 @@ const NA_DETAILS_TEXT := "Details"
 @export var authorise_button : Button
 @export var authorisation_icon : TextureRect
 @export var authorise_overlay : PanelContainer
+@export var authorisation_order : Array[AuthorisationData]
 
 @export_group("Other Scenes")
 @export var authorisation_selection_cell : PackedScene
@@ -49,12 +54,26 @@ var can_auth_current : bool = false
 func _ready() -> void:
 	set_process(false)
 	_clear_authorisation_details()
-	var authorisation_keys := DataRegistry.authorisation.keys()
-	authorisation_keys.sort() #sort_custom(_sort_auth_by_ship_tier)
 	
-	for authorisation_key in authorisation_keys:
-		var authorisation_data := DataRegistry.authorisation[authorisation_key] as AuthorisationData
+	var current_ship_tier = int(Global.council_authorisations.get(auth_ship_tier.key, 0))
+	
+	# orders authorisatoins bassed on the authorisatoin order if then fallback on key order
+	var authorisation_keys := []
+	if not authorisation_order.is_empty():
+		for auth_data in authorisation_order:
+			if auth_data and not auth_data.key.is_empty():
+				authorisation_keys.append(auth_data)
+	else:
+		var sorted_keys := DataRegistry.authorisation.keys()
+		sorted_keys.sort()
+		for key in sorted_keys:
+			authorisation_keys.append(DataRegistry.authorisation[key])
+	
+	for authorisation_data : AuthorisationData in authorisation_keys:
+		if not authorisation_data is AuthorisationData:
+			continue
 		if not _has_configured_levels(authorisation_data):
+			push_error(NO_LEVEL_CONFIG % authorisation_data)
 			continue
 		
 		var new_selection_cell : AuthorisationSelection = authorisation_selection_cell.instantiate()
@@ -62,7 +81,11 @@ func _ready() -> void:
 		new_selection_cell.council_authorisation = self
 		new_selection_cell.add_to_group(GROUP_AUTH_SELECTION_CELLS)
 		selection_vbox.add_child(new_selection_cell)
-	
+		
+		# Hide authorisations if the current ship tier is smaller than required
+		if current_ship_tier < authorisation_data.required_ship_tier or authorisation_data.disabled:
+			new_selection_cell.visible = false
+		
 		if current_displayed_authorisation == null:
 			current_displayed_authorisation = authorisation_data
 
@@ -123,7 +146,6 @@ func show_authorisation_details(authorisation_data : AuthorisationData) -> void:
 		_set_authorise_state(false)
 		return
 	
-	
 	var sector_unlocks : Array[String]
 	var turret_unlocks : Array[String]
 	var module_unlocks : Array[String]
@@ -150,12 +172,12 @@ func show_authorisation_details(authorisation_data : AuthorisationData) -> void:
 		
 		match unlock.unlock_type:
 			UnlockTemplate.UnlockType.SECTOR:
-				var sector_key := str(unlock.unlock_data.get("key"))
+				var sector_key := str(unlock.unlock_data.get(Global.KEY_TEXT))
 				if not sector_key.is_empty():
 					sector_unlocks.append(HelperFunctions.get_display_name(sector_key))
 			
 			UnlockTemplate.UnlockType.AUTHORISATION:
-				var authorisation_key := str(unlock.unlock_data.get("key"))
+				var authorisation_key := str(unlock.unlock_data.get(Global.KEY_TEXT))
 				if not authorisation_key.is_empty():
 					authorisation_unlocks.append(
 						HelperFunctions.get_display_name(authorisation_key)
@@ -267,7 +289,23 @@ func authorise() -> void:
 	Global.save_game()
 	
 	_refresh_selection_cells()
+	
+	# If the authorisation that was just upgraded was the ship tier, refresh the visible selection cells
+	if key == auth_ship_tier.key:
+		_refresh_visible_authorisations()
+		
 	show_authorisation_details(current_displayed_authorisation)
+
+
+func _refresh_visible_authorisations() -> void:
+	var current_ship_tier := int(Global.council_authorisations.get(auth_ship_tier.key, 0))
+	
+	for child in selection_vbox.get_children():
+		if child is AuthorisationSelection:
+			var auth_data = child.authorisation_data
+			if auth_data:
+				if current_ship_tier >= auth_data.required_ship_tier and not auth_data.disabled:
+					child.visible = true
 
 
 func _on_authorise_button_pressed() -> void:

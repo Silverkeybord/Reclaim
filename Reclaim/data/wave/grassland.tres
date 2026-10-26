@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="WaveData" format=3 uid="uid://bqnb5plpyye21"]
+
+[ext_resource type="Script" uid="uid://bkm3t85heyp8m" path="res://scripts/resources/enemy_weight_resource.gd" id="1_rxldt"]
+[ext_resource type="Script" uid="uid://qok4oe3yk4b1" path="res://scripts/enemies/spawn_section.gd" id="2_cs3ct"]
+[ext_resource type="Script" uid="uid://ebuopgthqly1" path="res://data/resource_scripts/wave_data.gd" id="3_lkqfb"]
+
+[sub_resource type="Resource" id="Resource_fvh0x"]
+script = ExtResource("1_rxldt")
+enemy_name = "basic"
+weight = 10
+metadata/_custom_type_script = "uid://bkm3t85heyp8m"
+
+[sub_resource type="Resource" id="Resource_dfn6b"]
+script = ExtResource("1_rxldt")
+enemy_name = "sand"
+weight = 5
+metadata/_custom_type_script = "uid://bkm3t85heyp8m"
+
+[sub_resource type="Resource" id="Resource_fop1h"]
+script = ExtResource("1_rxldt")
+enemy_name = "rock"
+weight = 10
+metadata/_custom_type_script = "uid://bkm3t85heyp8m"
+
+[sub_resource type="Resource" id="Resource_vuhhf"]
+script = ExtResource("1_rxldt")
+enemy_name = "flint"
+weight = 5
+metadata/_custom_type_script = "uid://bkm3t85heyp8m"
+
+[sub_resource type="Resource" id="Resource_4rdh3"]
+script = ExtResource("1_rxldt")
+enemy_name = "scrap"
+weight = 2
+metadata/_custom_type_script = "uid://bkm3t85heyp8m"
+
+[sub_resource type="Resource" id="Resource_b8akh"]
+script = ExtResource("2_cs3ct")
+spawn_interval = 15.0
+spawn_amount = 3
+random_additional_enemies = 2
+spawn_sizes = {
+"big": 0,
+"gianormous": 0,
+"large": 0,
+"medium": 3,
+"small": 5,
+"very_small": 1
+}
+enemies = Array[ExtResource("1_rxldt")]([SubResource("Resource_fvh0x"), SubResource("Resource_dfn6b"), SubResource("Resource_fop1h"), SubResource("Resource_vuhhf"), SubResource("Resource_4rdh3")])
+metadata/_custom_type_script = "uid://qok4oe3yk4b1"
+
+[resource]
+script = ExtResource("3_lkqfb")
+key = "grassland"
+clear_spawning = SubResource("Resource_b8akh")
+metadata/_custom_type_script = "uid://ebuopgthqly1"

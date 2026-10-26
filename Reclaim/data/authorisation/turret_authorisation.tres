@@ -3,6 +3,28 @@
 [ext_resource type="Texture2D" uid="uid://brrw47k3o1qug" path="res://2d_assets/council_authorisation/turret_authorisatoin.png" id="1_ndj7v"]
 [ext_resource type="Script" uid="uid://bfg6owh4kyadi" path="res://scripts/resources/authorisation_level.gd" id="1_r7ngo"]
 [ext_resource type="Script" uid="uid://bd3b7pbajamv4" path="res://data/resource_scripts/authorisation_data.gd" id="2_ndj7v"]
+[ext_resource type="Script" uid="uid://c20f7di5awcc0" path="res://scripts/other/requirment_template.gd" id="3_j5wj4"]
+[ext_resource type="Script" uid="uid://cd702x671kf7o" path="res://scripts/resources/unlock_template.gd" id="4_q6bg1"]
+
+[sub_resource type="Resource" id="Resource_wobhf"]
+script = ExtResource("1_r7ngo")
+metadata/_custom_type_script = "uid://bfg6owh4kyadi"
+
+[sub_resource type="Resource" id="Resource_p1ibh"]
+script = ExtResource("1_r7ngo")
+metadata/_custom_type_script = "uid://bfg6owh4kyadi"
+
+[sub_resource type="Resource" id="Resource_j8jhv"]
+script = ExtResource("1_r7ngo")
+metadata/_custom_type_script = "uid://bfg6owh4kyadi"
+
+[sub_resource type="Resource" id="Resource_1ttgy"]
+script = ExtResource("1_r7ngo")
+metadata/_custom_type_script = "uid://bfg6owh4kyadi"
+
+[sub_resource type="Resource" id="Resource_0metx"]
+script = ExtResource("1_r7ngo")
+metadata/_custom_type_script = "uid://bfg6owh4kyadi"
 
 [resource]
 script = ExtResource("2_ndj7v")
@@ -10,6 +32,8 @@ key = "turret_authorisation"
 upgrade_type = "crafting_unlock"
 icon = ExtResource("1_ndj7v")
 max_level = 5
+levels = Array[ExtResource("1_r7ngo")]([SubResource("Resource_wobhf"), SubResource("Resource_p1ibh"), SubResource("Resource_j8jhv"), SubResource("Resource_1ttgy"), SubResource("Resource_0metx")])
 description = "Authorises more powerful turret recipies"
-required_ship_tier = 4
+required_ship_tier = 2
+disabled = true
 metadata/_custom_type_script = "uid://bd3b7pbajamv4"

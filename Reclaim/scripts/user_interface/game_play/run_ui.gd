@@ -24,7 +24,7 @@ const ENEMIES_LEFT_FORMAT: String = "Enemies left : %d"
 const SECTOR_CLEARED_FORMAT: String = "Sector Cleared"
 const EXTRACTING_FORMAT: String = "extracting in : %d"
 const WAVE_FORMAT: String = "Wave : %d"
-const SHIELD_HEALTH_FORMAT: String = "%d / %d hp"
+const SHIELD_HEALTH_FORMAT: String = "%s / %s hp"
 
 # Methods
 const METHOD_SETUP: StringName = &"setup"
@@ -132,8 +132,8 @@ func _process(_delta: float) -> void:
 		wave_label.text = WAVE_FORMAT % current_wave
 	if shield_health_label:
 		shield_health_label.text = SHIELD_HEALTH_FORMAT % [
-			shield.shield_health,
-			shield.max_shield_health
+			HelperFunctions.return_amount_shorthand(shield.shield_health),
+			HelperFunctions.return_amount_shorthand(shield.max_shield_health)
 		]
 	if shield.shield_overdrive and extraction_timer_label and shield.overdrive_timer:
 		extraction_timer_label.text = EXTRACTING_FORMAT % shield.overdrive_timer.time_left

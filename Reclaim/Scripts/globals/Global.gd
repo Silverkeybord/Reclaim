@@ -72,7 +72,6 @@ const SAVE_TUTORIAL_STAGE: String = "tutorial_stage"
 const SAVE_CLEARED_TUTORIAL: String = "tutorial_cleared"
 const SAVE_FIRST_PLAY : String = "first_play"
 
-
 const SAVE_AND_LOAD_BUFFER: float = 0.5
 
 # TIER CONFIG KEYS --------------------------------------------------------
@@ -97,6 +96,7 @@ const ERR_OUT_OF_BOUNDS_TIMESCALE: String = "Out of Bounds Time Scale %s"
 const TEST_STORAGE_MIN_AMOUNT: int = 100
 const TEST_STORAGE_MAX_AMOUNT: int = 999
 const TEST_STORAGE_EXPONENT: int = 0
+const KEY_TEXT := "key"
 
 const UI_OPEN_TIME_SCALE := 0.5
 const NORMAL_TIME_SCALE := 1.0

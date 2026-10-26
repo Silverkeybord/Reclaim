@@ -28,7 +28,8 @@ var can_place_turret := true
 var can_place_base := true
 
 
-func place_selected_turret(turret_type: String) -> bool:
+func place_turret(turret_type: String) -> bool:
+	print("called")
 	if (
 		not can_place_turret
 		or not unlocked
@@ -36,6 +37,7 @@ func place_selected_turret(turret_type: String) -> bool:
 		or turret_place_cooldown == null
 		or turret_origin_point == null
 	):
+		print("somthing wrong")
 		return false
 	
 	if not turret_scenes.has(turret_type):

@@ -23,7 +23,7 @@ metadata/_custom_type_script = "uid://c20f7di5awcc0"
 [sub_resource type="Resource" id="Resource_0x1ws"]
 script = ExtResource("6_vlp8k")
 unlock_type = 3
-stat_value = 100.0
+stat_value = 150
 metadata/_custom_type_script = "uid://cd702x671kf7o"
 
 [sub_resource type="Resource" id="Resource_d7j28"]
@@ -32,32 +32,81 @@ requirments = Array[ExtResource("3_examv")]([SubResource("Resource_pt7en"), SubR
 unlocks = Array[ExtResource("6_vlp8k")]([SubResource("Resource_0x1ws")])
 metadata/_custom_type_script = "uid://bfg6owh4kyadi"
 
-[sub_resource type="Resource" id="Resource_avkna"]
+[sub_resource type="Resource" id="Resource_examv"]
+script = ExtResource("6_vlp8k")
+unlock_type = 3
+stat_value = 200
+metadata/_custom_type_script = "uid://cd702x671kf7o"
+
+[sub_resource type="Resource" id="Resource_wnj0x"]
 script = ExtResource("1_y6qvl")
+unlocks = Array[ExtResource("6_vlp8k")]([SubResource("Resource_examv")])
 metadata/_custom_type_script = "uid://bfg6owh4kyadi"
 
-[sub_resource type="Resource" id="Resource_k3g5x"]
+[sub_resource type="Resource" id="Resource_ppmgj"]
+script = ExtResource("6_vlp8k")
+unlock_type = 3
+stat_value = 250
+metadata/_custom_type_script = "uid://cd702x671kf7o"
+
+[sub_resource type="Resource" id="Resource_vlp8k"]
 script = ExtResource("1_y6qvl")
+unlocks = Array[ExtResource("6_vlp8k")]([SubResource("Resource_ppmgj")])
 metadata/_custom_type_script = "uid://bfg6owh4kyadi"
 
-[sub_resource type="Resource" id="Resource_tiasp"]
+[sub_resource type="Resource" id="Resource_5jnlu"]
+script = ExtResource("6_vlp8k")
+unlock_type = 3
+stat_value = 300
+metadata/_custom_type_script = "uid://cd702x671kf7o"
+
+[sub_resource type="Resource" id="Resource_onc6e"]
 script = ExtResource("1_y6qvl")
+unlocks = Array[ExtResource("6_vlp8k")]([SubResource("Resource_5jnlu")])
 metadata/_custom_type_script = "uid://bfg6owh4kyadi"
 
-[sub_resource type="Resource" id="Resource_3mmf5"]
+[sub_resource type="Resource" id="Resource_p08lu"]
+script = ExtResource("6_vlp8k")
+unlock_type = 3
+stat_value = 400
+metadata/_custom_type_script = "uid://cd702x671kf7o"
+
+[sub_resource type="Resource" id="Resource_lr7xo"]
 script = ExtResource("1_y6qvl")
+unlocks = Array[ExtResource("6_vlp8k")]([SubResource("Resource_p08lu")])
 metadata/_custom_type_script = "uid://bfg6owh4kyadi"
 
-[sub_resource type="Resource" id="Resource_ark3f"]
+[sub_resource type="Resource" id="Resource_y16km"]
+script = ExtResource("6_vlp8k")
+unlock_type = 3
+stat_value = 500
+metadata/_custom_type_script = "uid://cd702x671kf7o"
+
+[sub_resource type="Resource" id="Resource_a0i48"]
 script = ExtResource("1_y6qvl")
+unlocks = Array[ExtResource("6_vlp8k")]([SubResource("Resource_y16km")])
 metadata/_custom_type_script = "uid://bfg6owh4kyadi"
 
-[sub_resource type="Resource" id="Resource_nf4es"]
+[sub_resource type="Resource" id="Resource_2kqol"]
+script = ExtResource("6_vlp8k")
+unlock_type = 3
+stat_value = 750
+metadata/_custom_type_script = "uid://cd702x671kf7o"
+
+[sub_resource type="Resource" id="Resource_kducb"]
 script = ExtResource("1_y6qvl")
+unlocks = Array[ExtResource("6_vlp8k")]([SubResource("Resource_2kqol")])
 metadata/_custom_type_script = "uid://bfg6owh4kyadi"
+
+[sub_resource type="Resource" id="Resource_m2jus"]
+script = ExtResource("6_vlp8k")
+unlock_type = 3
+stat_value = 1000
+metadata/_custom_type_script = "uid://cd702x671kf7o"
 
 [sub_resource type="Resource" id="Resource_gi7q4"]
 script = ExtResource("1_y6qvl")
+unlocks = Array[ExtResource("6_vlp8k")]([SubResource("Resource_m2jus")])
 metadata/_custom_type_script = "uid://bfg6owh4kyadi"
 
 [resource]
@@ -65,7 +114,7 @@ script = ExtResource("2_mra2b")
 key = "shield_strength"
 icon = ExtResource("1_mra2b")
 max_level = 8
-levels = Array[ExtResource("1_y6qvl")]([SubResource("Resource_d7j28"), SubResource("Resource_avkna"), SubResource("Resource_k3g5x"), SubResource("Resource_tiasp"), SubResource("Resource_3mmf5"), SubResource("Resource_ark3f"), SubResource("Resource_nf4es"), SubResource("Resource_gi7q4")])
+levels = Array[ExtResource("1_y6qvl")]([SubResource("Resource_d7j28"), SubResource("Resource_wnj0x"), SubResource("Resource_vlp8k"), SubResource("Resource_onc6e"), SubResource("Resource_lr7xo"), SubResource("Resource_a0i48"), SubResource("Resource_kducb"), SubResource("Resource_gi7q4")])
 description = "Increases the strength of the shield"
 required_ship_tier = 1
 metadata/_custom_type_script = "uid://bd3b7pbajamv4"

@@ -6,13 +6,13 @@ const ENEMY_METADATA_KEY := "enemy"
 
 const BASE_HEAL_AMOUNT := 5.0
 const BASE_HEAL_INTERVAL := 2.5
+const SHIELD_HEALTH_STAT_INDEX := 0
 
 @export var sector_elements : Node3D
 @export var extraction_pod : StaticBody3D
-
 @export var run_ui : Control
-
 @export var overdrive_timer : Timer
+@export var shield_authorisation : AuthorisationData
 
 @export_group("Shield Health")
 @export var shield_health : float = 100
@@ -32,6 +32,11 @@ var last_top_view := false
 
 
 func _ready() -> void:
+	var shield_strength_level = Global.council_authorisations[shield_authorisation.key] as int
+	var auth_level := shield_authorisation.levels[shield_strength_level - 1]
+	var shield_health_stat := auth_level.unlocks[SHIELD_HEALTH_STAT_INDEX].stat_value
+	max_shield_health = shield_health_stat
+	shield_health = max_shield_health
 	heal_timer.wait_time = heal_interval
 
 

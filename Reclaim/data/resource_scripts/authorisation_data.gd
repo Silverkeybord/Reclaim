@@ -27,6 +27,8 @@ const NO_TEXTURE_ICON := preload("res://2d_assets/council_authorisation/no_icon.
 ## The required ship tier to unlock this authorisation
 @export_range(0, 8) var required_ship_tier : int = 0
 
+## If toggled the authorisation will not show
+@export var disabled : bool = false
 
 func get_icon() -> Texture:
 	if icon:

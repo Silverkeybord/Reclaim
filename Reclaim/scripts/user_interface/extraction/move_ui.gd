@@ -24,6 +24,7 @@ const DISPLAY_STRINGS := {
 		KEY_ORIGIN : "Ship Storage",
 	}
 }
+const MOVE_LIMIT_STAT_INDEX := 0
 
 const FIRST_COLOR := Color("dbffffff")
 const SECOND_COLOR := Color("c8ebffff")
@@ -42,6 +43,7 @@ const ITEM_VALUE := "value"
 const ITEM_WEIGHT := "weight"
 
 const WEIGHT_FORMAT := "--- Weight %s/%s kg ---"
+const DEFAULT_CAPACITY := 100
 
 # Tween Pram
 const TWEEN_DURATION := 0.8
@@ -62,6 +64,10 @@ const EXTRACTION_BAR_COLOR_RATIOS := {
 @export var ui_root : MarginContainer
 
 @export var move_cell_scene : PackedScene
+
+@export_group("Authorisations")
+@export var extraction_auth : AuthorisationData
+@export var deployment_auth : AuthorisationData
 
 @export_group("UI Type")
 @export var title : Label
@@ -88,8 +94,21 @@ var extraction_cells := {}
 
 
 func _ready() -> void:
-	extraction_bar.value = 0 # TEMP
-	extraction_bar.max_value = 100 # TEMP
+	var authorisation : AuthorisationData
+	if Global.at_ship:
+		authorisation = deployment_auth
+	else:
+		authorisation = extraction_auth
+	
+	var move_capacity_level = Global.council_authorisations[authorisation.key] as int
+	if move_capacity_level <= 0:
+		extraction_bar.max_value = DEFAULT_CAPACITY
+	else:
+		var auth_level := authorisation.levels[move_capacity_level - 1]
+		var move_capacity := auth_level.unlocks[MOVE_LIMIT_STAT_INDEX].stat_value
+		extraction_bar.max_value = move_capacity
+	
+	extraction_bar.value = 0
 	
 	set_process(false)
 	storage_cells = Storage.load_all_cells(

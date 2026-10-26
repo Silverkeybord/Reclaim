@@ -35,4 +35,5 @@ max_level = 5
 levels = Array[ExtResource("1_2xlgq")]([SubResource("Resource_ur7ub"), SubResource("Resource_hrh0g"), SubResource("Resource_lbg0q"), SubResource("Resource_eucmd"), SubResource("Resource_y2paa")])
 description = "Unlocks more powerful modules"
 required_ship_tier = 2
+disabled = true
 metadata/_custom_type_script = "uid://bd3b7pbajamv4"

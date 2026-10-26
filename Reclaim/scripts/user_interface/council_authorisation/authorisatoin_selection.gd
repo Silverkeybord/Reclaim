@@ -39,7 +39,7 @@ func _ready() -> void:
 func refresh_level_display() -> void:
 	if authorisation_data == null:
 		return
-
+	
 	var current_level := int(Global.council_authorisations.get(authorisation_data.key, 1))
 	for level_cell in level_cells:
 		level_cell.set_achieved(level_cell.number <= current_level)
@@ -48,6 +48,6 @@ func refresh_level_display() -> void:
 func _on_pressed() -> void:
 	if authorisation_data == null or council_authorisation == null:
 		return
-
+	
 	play_press_sound()
 	council_authorisation.show_authorisation_details(authorisation_data)

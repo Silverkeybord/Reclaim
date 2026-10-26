@@ -15,12 +15,11 @@ var deploying: bool = false
 func interact() -> void:
 	if deploying:
 		return
-	
 	if Global.first_play:
-		if Global.first_play:
-			Global.first_play = false
+		Global.first_play = false
 		deploy()
 	else:
+		Global.save_game()
 		deploy_ui.open_ui()
 
 

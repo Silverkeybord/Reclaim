@@ -12,6 +12,8 @@ enum SHOOTING_METHODS {
 
 const FIRST_SHOT_TIMER_WAIT := 0.01
 
+@export var slot : turret_slot
+
 @export var turret_shooting_type := SHOOTING_METHODS.CLOSEST
 
 @export_group("in scene")

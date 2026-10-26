@@ -11,6 +11,7 @@ const SCALE_PROPERTY := "offset_transform_scale"
 
 @export var expand_toggle : bool = true
 @export var scale_target := 1.05
+@export var overlay : Control
 
 @onready var hover_scale := Vector2(scale_target, scale_target)
 
@@ -22,6 +23,9 @@ func _on_mouse_entered() -> void:
 		scale_tween.set_ease(Tween.EASE_OUT)
 		scale_tween.tween_property(self, SCALE_PROPERTY, hover_scale, TWEEN_TIME)
 	
+	if overlay:
+		overlay.visible = true
+	
 	toggle_highlight(true)
 
 
@@ -31,6 +35,9 @@ func _on_mouse_exited() -> void:
 		scale_tween.set_ignore_time_scale(true)
 		scale_tween.set_ease(Tween.EASE_OUT)
 		scale_tween.tween_property(self, SCALE_PROPERTY, NORMAL_SCALE, TWEEN_TIME)
+	
+	if overlay:
+		overlay.visible = false
 	
 	toggle_highlight(false)
 

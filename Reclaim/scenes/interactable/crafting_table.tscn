@@ -2,15 +2,13 @@
 
 [ext_resource type="Script" uid="uid://46vxbmicwqys" path="res://scripts/interactable/crafting_table.gd" id="1_sht5i"]
 [ext_resource type="PackedScene" uid="uid://dx6bjy4kgj6s3" path="res://scenes/user_interface/crafting/crafting_ui.tscn" id="2_aw85e"]
+[ext_resource type="PackedScene" uid="uid://duip7foi7qmfb" path="res://3d_assets/interactables/crafting_table.glb" id="3_g3d3r"]
 
-[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_2ub6x"]
-data = PackedVector3Array(-1.5, 1, 1, 1.5, 1, 1, -1.5, -1, 1, 1.5, 1, 1, 1.5, -1, 1, -1.5, -1, 1, 1.5, 1, -1, -1.5, 1, -1, 1.5, -1, -1, -1.5, 1, -1, -1.5, -1, -1, 1.5, -1, -1, 1.5, 1, 1, 1.5, 1, -1, 1.5, -1, 1, 1.5, 1, -1, 1.5, -1, -1, 1.5, -1, 1, -1.5, 1, -1, -1.5, 1, 1, -1.5, -1, -1, -1.5, 1, 1, -1.5, -1, 1, -1.5, -1, -1, 1.5, 1, 1, -1.5, 1, 1, 1.5, 1, -1, -1.5, 1, 1, -1.5, 1, -1, 1.5, 1, -1, -1.5, -1, 1, 1.5, -1, 1, -1.5, -1, -1, 1.5, -1, 1, 1.5, -1, -1, -1.5, -1, -1)
+[sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
+size = Vector3(3, 1.272583, 2)
 
-[sub_resource type="BoxMesh" id="BoxMesh_sht5i"]
-size = Vector3(3, 2, 2)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gmvgx"]
-albedo_color = Color(1, 1, 0.37254903, 1)
+[sub_resource type="BoxShape3D" id="BoxShape3D_g3d3r"]
+size = Vector3(3, 2.2270203, 0.38549805)
 
 [node name="crafting_table" type="StaticBody3D" unique_id=1786656130 node_paths=PackedStringArray("crafting_ui") groups=["interactable"]]
 collision_layer = 17
@@ -18,13 +16,14 @@ collision_mask = 17
 script = ExtResource("1_sht5i")
 crafting_ui = NodePath("crafting_ui")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1732224634]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-shape = SubResource("ConcavePolygonShape3D_2ub6x")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1778001708]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("BoxMesh_sht5i")
-surface_material_override/0 = SubResource("StandardMaterial3D_gmvgx")
-
 [node name="crafting_ui" parent="." unique_id=881350527 instance=ExtResource("2_aw85e")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1726643918]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6362915, 0)
+shape = SubResource("BoxShape3D_g4v7s")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1382947030]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3878047, -0.807251)
+shape = SubResource("BoxShape3D_g3d3r")
+
+[node name="Crafting_Table" parent="." unique_id=1498324607 instance=ExtResource("3_g3d3r")]

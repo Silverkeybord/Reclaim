@@ -49,7 +49,7 @@ const BUILD_PROP_CURRENT_ITEM_TYPE: StringName = &"current_item_type"
 # Node Methods
 const METHOD_PICK_UP: StringName = &"pick_up"
 const METHOD_BASE_REMOVED: StringName = &"base_removed"
-const METHOD_PLACE_TURRET: StringName = &"place_selected_turret"
+const METHOD_PLACE_TURRET: StringName = &"place_turret"
 const METHOD_BUILD_BASE: StringName = &"build_base"
 
 # Animation Keys & Defaults
@@ -112,6 +112,7 @@ const BUILD_RAY_LENGTH: float = 150.0
 @export var selected_build: String = ""
 @export var build_camera: Camera3D
 @export var top_down_build_ray: RayCast3D
+@export var top_down_aim_ray: RayCast3D
 @export var top_down_shader: ColorRect
 
 @export_group("2D UI Elements")
@@ -431,8 +432,12 @@ func _snap_hologram_to_grid(ray_collider: Node, current_selection: String) -> vo
 	
 	match item_type:
 		Global.ItemType.TURRET:
-			if ray_collider.get(BUILD_PROP_ORIGIN_POINT):
-				turret_holagram.global_position = ray_collider.turret_origin_point.global_position
+			var slot = ray_collider as turret_slot
+			if ray_collider is Bases:
+				slot = ray_collider.slot
+			
+			if slot.get(BUILD_PROP_ORIGIN_POINT):
+				turret_holagram.global_position = slot.turret_origin_point.global_position
 			if ray_collider.get(BUILD_PROP_TURRET):
 				preexisting_build = true
 		Global.ItemType.BASE:
@@ -448,7 +453,7 @@ func _snap_hologram_to_grid(ray_collider: Node, current_selection: String) -> vo
 func _update_hologram_validity(ray_collider: Node) -> void:
 	var dist: float = global_position.distance_to(ray_collider.global_position)
 	
-	if dist < BUILD_RANGE:
+	if dist < BUILD_RANGE or Global.top_down_build_view:
 		turret_holagram.valid_position = true
 	else:
 		turret_holagram.valid_position = false
@@ -458,13 +463,10 @@ func _update_hologram_validity(ray_collider: Node) -> void:
 
 # Just moves the holagram to where the player is looking
 func _move_hologram_to_aim() -> void:
-	var active_ray: RayCast3D = top_down_build_ray if Global.top_down_build_view else aim_ray
+	var active_ray: RayCast3D = top_down_aim_ray if Global.top_down_build_view else aim_ray
 	
-	if active_ray and active_ray.is_colliding():
-		turret_holagram.global_position = active_ray.get_collision_point()
-		turret_holagram.visible = true
-	else:
-		turret_holagram.visible = false
+	turret_holagram.global_position = active_ray.get_collision_point()
+	turret_holagram.visible = true
 
 
 # Depending on the type of the build that is selected base or turret
@@ -476,7 +478,10 @@ func _handle_placement(ray_collider: Node, current_selection: String) -> void:
 	if not _check_valid_placement(ray_collider, current_selection):
 		return
 		
-	if global_position.distance_to(ray_collider.global_position) >= BUILD_RANGE:
+	if (
+		global_position.distance_to(ray_collider.global_position) >= BUILD_RANGE and 
+		not Global.top_down_build_view
+	):
 		return
 	
 	if not DataRegistry.items.has(current_selection):
@@ -487,20 +492,21 @@ func _handle_placement(ray_collider: Node, current_selection: String) -> void:
 		return
 		
 	var can_place: bool = false
+	var slot = _get_turret_slot(ray_collider)
 	
 	match item.type:
 		Global.ItemType.TURRET:
 			if (
-				ray_collider.get(BUILD_PROP_CAN_PLACE_TURRET)
-				and ray_collider.has_method(METHOD_PLACE_TURRET)
+				slot.get(BUILD_PROP_CAN_PLACE_TURRET)
+				and slot.has_method(METHOD_PLACE_TURRET)
 			):
-				can_place = ray_collider.call(METHOD_PLACE_TURRET, current_selection)
+				can_place = slot.call(METHOD_PLACE_TURRET, current_selection)
 		Global.ItemType.BASE:
 			if (
-				ray_collider.get(BUILD_PROP_CAN_PLACE_BASE)
-				and ray_collider.has_method(METHOD_BUILD_BASE)
+				slot.get(BUILD_PROP_CAN_PLACE_BASE)
+				and slot.has_method(METHOD_BUILD_BASE)
 			):
-				can_place = ray_collider.call(METHOD_BUILD_BASE, current_selection)
+				can_place = slot.call(METHOD_BUILD_BASE, current_selection)
 	
 	if can_place:
 		if user_interface_animations:
@@ -522,7 +528,10 @@ func _handle_pickup() -> void:
 	if not build_ray_collider:
 		return
 		
-	if global_position.distance_to(build_ray_collider.global_position) >= BUILD_RANGE:
+	if (
+		global_position.distance_to(build_ray_collider.global_position) >= BUILD_RANGE and 
+		not Global.top_down_build_view
+	):
 		return
 		
 	can_remove_build = false
@@ -533,7 +542,7 @@ func _handle_pickup() -> void:
 	if building_selection:
 		building_selection.load_selection()
 		
-	if build_ray_collider.get(BUILD_PROP_BUILD_TYPE) == Global.BuildTypes.BASE:
+	if build_ray_collider.get(BUILD_PROP_BUILD_TYPE) == Global.BuildType.BASE:
 		var slot: Variant = build_ray_collider.get(BUILD_PROP_SLOT)
 		if slot is Node and (slot as Node).has_method(METHOD_BASE_REMOVED):
 			(slot as Node).call(METHOD_BASE_REMOVED)
@@ -547,12 +556,16 @@ func _handle_pickup() -> void:
 
 # Returns true if the current ray collider is a valid unlocked turret slot
 func _check_valid_placement(ray_collider: Node, current_selection: String) -> bool:
-	if (
-		ray_collider == null
-		or not ray_collider.is_in_group(GROUP_TURRET_SLOTS)
-		or not ray_collider.get(BUILD_PROP_UNLOCKED)
-	):
+	if ray_collider == null:
 		return false
+	
+	if ray_collider is turret_slot:
+		if not ray_collider.unlocked:
+			return false
+	
+	if ray_collider is Bases:
+		if not ray_collider.slot.get(BUILD_PROP_UNLOCKED):
+			return false
 	
 	if current_selection.is_empty() or not DataRegistry.items.has(current_selection):
 		return false
@@ -561,8 +574,12 @@ func _check_valid_placement(ray_collider: Node, current_selection: String) -> bo
 	
 	match item_type:
 		Global.ItemType.TURRET:
-			return ray_collider.get(BUILD_PROP_BASE) != null
+			if ray_collider is Bases:
+				if not ray_collider.slot.turret:
+					return true
 		Global.ItemType.BASE:
+			if ray_collider is not turret_slot:
+				return false
 			return true
 	
 	return false
@@ -602,9 +619,11 @@ func _update_top_down_build_ray() -> void:
 		build_overlay.position = mouse_position
 	
 	top_down_build_ray.global_position = ray_origin
+	top_down_aim_ray.global_position = ray_origin
 	
 	# Fix: In Godot 4, target_position is local. to_local gives us the correct local vector length and direction.
 	top_down_build_ray.target_position = top_down_build_ray.to_local(ray_end)
+	top_down_aim_ray.target_position = top_down_aim_ray.to_local(ray_end)
 	
 	top_down_build_ray.force_raycast_update()
 
@@ -633,6 +652,14 @@ func _disable_building(piviot_item : Node3D) -> void:
 	
 	if Global.top_down_build_view:
 		_toggle_build_view()
+
+
+func _get_turret_slot(ray_collider : Node) -> turret_slot:
+	if ray_collider is Bases:
+		return ray_collider.slot
+	elif ray_collider is TurretBasics:
+		return ray_collider.slot
+	return ray_collider
 
 
 # =============================================================================

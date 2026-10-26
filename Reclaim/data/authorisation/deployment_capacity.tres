@@ -6,33 +6,58 @@
 [ext_resource type="Script" uid="uid://c20f7di5awcc0" path="res://scripts/other/requirment_template.gd" id="3_e0jur"]
 [ext_resource type="Script" uid="uid://cd702x671kf7o" path="res://scripts/resources/unlock_template.gd" id="4_ua1g6"]
 
-[sub_resource type="Resource" id="Resource_hm52i"]
-script = ExtResource("4_ua1g6")
-metadata/_custom_type_script = "uid://cd702x671kf7o"
-
 [sub_resource type="Resource" id="Resource_e0jur"]
-script = ExtResource("1_2fbqi")
-unlocks = Array[ExtResource("4_ua1g6")]([SubResource("Resource_hm52i")])
-metadata/_custom_type_script = "uid://bfg6owh4kyadi"
-
-[sub_resource type="Resource" id="Resource_ua1g6"]
-script = ExtResource("1_2fbqi")
-metadata/_custom_type_script = "uid://bfg6owh4kyadi"
-
-[sub_resource type="Resource" id="Resource_01el6"]
-script = ExtResource("1_2fbqi")
-metadata/_custom_type_script = "uid://bfg6owh4kyadi"
+script = ExtResource("4_ua1g6")
+unlock_type = 3
+stat_value = 150
+metadata/_custom_type_script = "uid://cd702x671kf7o"
 
 [sub_resource type="Resource" id="Resource_ng3g6"]
 script = ExtResource("1_2fbqi")
+unlocks = Array[ExtResource("4_ua1g6")]([SubResource("Resource_e0jur")])
 metadata/_custom_type_script = "uid://bfg6owh4kyadi"
 
 [sub_resource type="Resource" id="Resource_7ww0p"]
-script = ExtResource("1_2fbqi")
-metadata/_custom_type_script = "uid://bfg6owh4kyadi"
+script = ExtResource("4_ua1g6")
+unlock_type = 3
+stat_value = 200
+metadata/_custom_type_script = "uid://cd702x671kf7o"
 
 [sub_resource type="Resource" id="Resource_5vsq8"]
 script = ExtResource("1_2fbqi")
+unlocks = Array[ExtResource("4_ua1g6")]([SubResource("Resource_7ww0p")])
+metadata/_custom_type_script = "uid://bfg6owh4kyadi"
+
+[sub_resource type="Resource" id="Resource_ua1g6"]
+script = ExtResource("4_ua1g6")
+stat_value = 300
+metadata/_custom_type_script = "uid://cd702x671kf7o"
+
+[sub_resource type="Resource" id="Resource_0x1ws"]
+script = ExtResource("1_2fbqi")
+unlocks = Array[ExtResource("4_ua1g6")]([SubResource("Resource_ua1g6")])
+metadata/_custom_type_script = "uid://bfg6owh4kyadi"
+
+[sub_resource type="Resource" id="Resource_1kwdo"]
+script = ExtResource("4_ua1g6")
+unlock_type = 3
+stat_value = 400
+metadata/_custom_type_script = "uid://cd702x671kf7o"
+
+[sub_resource type="Resource" id="Resource_jwf14"]
+script = ExtResource("1_2fbqi")
+unlocks = Array[ExtResource("4_ua1g6")]([SubResource("Resource_1kwdo")])
+metadata/_custom_type_script = "uid://bfg6owh4kyadi"
+
+[sub_resource type="Resource" id="Resource_01el6"]
+script = ExtResource("4_ua1g6")
+unlock_type = 3
+stat_value = 500
+metadata/_custom_type_script = "uid://cd702x671kf7o"
+
+[sub_resource type="Resource" id="Resource_q3d38"]
+script = ExtResource("1_2fbqi")
+unlocks = Array[ExtResource("4_ua1g6")]([SubResource("Resource_01el6")])
 metadata/_custom_type_script = "uid://bfg6owh4kyadi"
 
 [resource]
@@ -40,7 +65,7 @@ script = ExtResource("2_sxfqi")
 key = "deployment_capacity"
 icon = ExtResource("1_sxfqi")
 max_level = 5
-levels = Array[ExtResource("1_2fbqi")]([SubResource("Resource_e0jur"), SubResource("Resource_ua1g6"), SubResource("Resource_01el6"), SubResource("Resource_ng3g6"), SubResource("Resource_7ww0p"), SubResource("Resource_5vsq8")])
+levels = Array[ExtResource("1_2fbqi")]([SubResource("Resource_ng3g6"), SubResource("Resource_5vsq8"), SubResource("Resource_0x1ws"), SubResource("Resource_jwf14"), SubResource("Resource_q3d38")])
 description = "Increase the amout of resources you can take down to the sector"
-required_ship_tier = 1
+required_ship_tier = 2
 metadata/_custom_type_script = "uid://bd3b7pbajamv4"

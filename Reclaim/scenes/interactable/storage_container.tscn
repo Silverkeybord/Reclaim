@@ -2,15 +2,10 @@
 
 [ext_resource type="Script" uid="uid://n4ihlnrb5gtl" path="res://scripts/interactable/storage_container.gd" id="1_a6e61"]
 [ext_resource type="PackedScene" uid="uid://bb8wmb84lf1st" path="res://scenes/user_interface/storage_ui.tscn" id="2_fagfq"]
+[ext_resource type="PackedScene" uid="uid://c33rgsrab8a51" path="res://3d_assets/interactables/storage_container.glb" id="3_fagfq"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_2ub6x"]
 data = PackedVector3Array(-1.5, 1, 1, 1.5, 1, 1, -1.5, -1, 1, 1.5, 1, 1, 1.5, -1, 1, -1.5, -1, 1, 1.5, 1, -1, -1.5, 1, -1, 1.5, -1, -1, -1.5, 1, -1, -1.5, -1, -1, 1.5, -1, -1, 1.5, 1, 1, 1.5, 1, -1, 1.5, -1, 1, 1.5, 1, -1, 1.5, -1, -1, 1.5, -1, 1, -1.5, 1, -1, -1.5, 1, 1, -1.5, -1, -1, -1.5, 1, 1, -1.5, -1, 1, -1.5, -1, -1, 1.5, 1, 1, -1.5, 1, 1, 1.5, 1, -1, -1.5, 1, 1, -1.5, 1, -1, 1.5, 1, -1, -1.5, -1, 1, 1.5, -1, 1, -1.5, -1, -1, 1.5, -1, 1, 1.5, -1, -1, -1.5, -1, -1)
-
-[sub_resource type="BoxMesh" id="BoxMesh_sht5i"]
-size = Vector3(3, 2, 2)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a6e61"]
-albedo_color = Color(0.4210918, 0.4210918, 0.42109177, 1)
 
 [node name="storage_container" type="StaticBody3D" unique_id=1786656130 node_paths=PackedStringArray("storage_ui") groups=["interactable"]]
 collision_layer = 17
@@ -22,9 +17,6 @@ storage_ui = NodePath("inventory")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("ConcavePolygonShape3D_2ub6x")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1778001708]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-mesh = SubResource("BoxMesh_sht5i")
-surface_material_override/0 = SubResource("StandardMaterial3D_a6e61")
-
 [node name="inventory" parent="." unique_id=437722077 instance=ExtResource("2_fagfq")]
+
+[node name="storage_container" parent="." unique_id=1326957001 instance=ExtResource("3_fagfq")]

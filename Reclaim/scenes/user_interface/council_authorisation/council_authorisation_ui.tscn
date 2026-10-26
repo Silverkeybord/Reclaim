@@ -2,18 +2,29 @@
 
 [ext_resource type="Script" uid="uid://br4dbw7ff705o" path="res://scripts/user_interface/council_authorisation/council_authorisation.gd" id="1_6ilwi"]
 [ext_resource type="Texture2D" uid="uid://bjwxfonfjuv2k" path="res://2d_assets/council_authorisation/council_authorisation_background.png" id="2_2nn7d"]
+[ext_resource type="Resource" uid="uid://du0hy78wnfmij" path="res://data/authorisation/ship_tier.tres" id="2_avkna"]
 [ext_resource type="PackedScene" uid="uid://bduqnu8tr78sr" path="res://scenes/user_interface/council_authorisation/authorisation_selection.tscn" id="2_j2krl"]
 [ext_resource type="PackedScene" uid="uid://hgi3y5catplc" path="res://scenes/user_interface/crafting/recepie_requirment.tscn" id="3_4lsmu"]
 [ext_resource type="FontFile" uid="uid://diyn7dgnn7yw2" path="res://other_assets/fonts/just_sans/JUST Sans ExBold.otf" id="3_j2krl"]
+[ext_resource type="Script" uid="uid://bd3b7pbajamv4" path="res://data/resource_scripts/authorisation_data.gd" id="3_tiasp"]
 [ext_resource type="Texture2D" uid="uid://dbblaaid5dlw5" path="res://2d_assets/general/help_icon.png" id="4_4lsmu"]
+[ext_resource type="Resource" uid="uid://sxaiwhl1wdm5" path="res://data/authorisation/turret_slots.tres" id="4_k3g5x"]
+[ext_resource type="Resource" uid="uid://cndf0et3hdo8s" path="res://data/authorisation/shield_strength.tres" id="5_3mmf5"]
 [ext_resource type="Script" uid="uid://j6u6e0uh2cq3" path="res://scripts/user_interface/help_icon.gd" id="5_xfuvv"]
+[ext_resource type="Resource" uid="uid://bbg08t7gksxei" path="res://data/authorisation/extraction_capacity.tres" id="6_ark3f"]
 [ext_resource type="StyleBox" uid="uid://dacpcfrv5ymbo" path="res://other_assets/styles/base_ui_panels.tres" id="6_sxxsw"]
+[ext_resource type="Resource" uid="uid://blnp5vnqs3x8g" path="res://data/authorisation/deployment_capacity.tres" id="7_gi7q4"]
 [ext_resource type="LabelSettings" uid="uid://bgvc5k57qsgaq" path="res://other_assets/label_settings/basic_text.tres" id="7_htm8a"]
+[ext_resource type="Resource" uid="uid://ufdmv21snj62" path="res://data/authorisation/crafting_efficiency.tres" id="8_nf4es"]
 [ext_resource type="StyleBox" uid="uid://bei8nwk31h7e0" path="res://other_assets/styles/menu_box_style.tres" id="8_xn5r8"]
 [ext_resource type="StyleBox" uid="uid://camma701wx4c0" path="res://other_assets/styles/menu_constrast_style.tres" id="9_m08s6"]
+[ext_resource type="Resource" uid="uid://fmgpta2udcem" path="res://data/authorisation/module_authorisation.tres" id="9_pt7en"]
 [ext_resource type="Texture2D" uid="uid://ddwtebd0mb5j" path="res://2d_assets/council_authorisation/authorise_button.png" id="10_kp0me"]
+[ext_resource type="Resource" uid="uid://d1nsau8ehd8da" path="res://data/authorisation/turret_authorisation.tres" id="10_qbcsg"]
+[ext_resource type="Resource" uid="uid://b1xxpeay7i2si" path="res://data/authorisation/weapon_authorisation.tres" id="11_vqvx6"]
 [ext_resource type="Script" uid="uid://clkeopwsevljj" path="res://scripts/user_interface/expand_buttons.gd" id="11_wgiry"]
 [ext_resource type="Texture2D" uid="uid://b7kmmgmk2jsdl" path="res://2d_assets/general/ui_menu_corner.png" id="12_bkr6g"]
+[ext_resource type="Resource" uid="uid://dkgto06vml7vc" path="res://data/authorisation/ship_capacity.tres" id="12_u8ayw"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g4v7s"]
 
@@ -51,7 +62,7 @@ corner_radius_bottom_left = 5
 
 [sub_resource type="LabelSettings" id="LabelSettings_g8omu"]
 font = ExtResource("3_j2krl")
-font_size = 14
+font_size = 12
 font_color = Color(0.2901961, 0.3019608, 0.31764707, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
@@ -93,11 +104,12 @@ corner_radius_top_right = 5
 corner_radius_bottom_right = 5
 corner_radius_bottom_left = 5
 
-[node name="auth_button_margin" type="CanvasLayer" unique_id=2078735524 node_paths=PackedStringArray("ui_root", "selection_vbox", "requirments_hflow", "level_change_label", "unlock_change_label", "authorisation_name", "description_box", "authorise_button", "authorisation_icon", "authorise_overlay")]
+[node name="council_authorisation" type="CanvasLayer" unique_id=2078735524 node_paths=PackedStringArray("ui_root", "selection_vbox", "requirments_hflow", "level_change_label", "unlock_change_label", "authorisation_name", "description_box", "authorise_button", "authorisation_icon", "authorise_overlay")]
 layer = 2
 script = ExtResource("1_6ilwi")
 ui_root = NodePath("ui_root")
 selection_vbox = NodePath("ui_root/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/authorisation_selection/MarginContainer/VBoxContainer/ScrollContainer/authorisation_selection_vbox")
+auth_ship_tier = ExtResource("2_avkna")
 requirments_hflow = NodePath("ui_root/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/authorisation_details/MarginContainer/VBoxContainer/authorisation_selection_vbox/requirments_margin/requirments_panel/MarginContainer/ScrollContainer/requirments_hflow")
 level_change_label = NodePath("ui_root/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/authorisation_details/MarginContainer/VBoxContainer/authorisation_selection_vbox/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/level_diff")
 unlock_change_label = NodePath("ui_root/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/authorisation_details/MarginContainer/VBoxContainer/authorisation_selection_vbox/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer/VBoxContainer/other_diff")
@@ -106,6 +118,7 @@ description_box = NodePath("ui_root/PanelContainer/MarginContainer/VBoxContainer
 authorise_button = NodePath("ui_root/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/authorisation_details/MarginContainer/VBoxContainer/auth_button_margin/authorise_button")
 authorisation_icon = NodePath("ui_root/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/authorisation_details/MarginContainer/VBoxContainer/authorisation_selection_vbox/HBoxContainer/Control/details_icon")
 authorise_overlay = NodePath("ui_root/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/authorisation_details/MarginContainer/VBoxContainer/auth_button_margin/auth_button_overlay")
+authorisation_order = Array[ExtResource("3_tiasp")]([ExtResource("2_avkna"), ExtResource("4_k3g5x"), ExtResource("5_3mmf5"), ExtResource("6_ark3f"), ExtResource("7_gi7q4"), ExtResource("8_nf4es"), ExtResource("9_pt7en"), ExtResource("10_qbcsg"), ExtResource("11_vqvx6"), ExtResource("12_u8ayw")])
 authorisation_selection_cell = ExtResource("2_j2krl")
 recipe_requirments_scene = ExtResource("3_4lsmu")
 
@@ -356,6 +369,7 @@ size_flags_vertical = 3
 theme_override_constants/margin_left = 16
 
 [node name="VBoxContainer" type="VBoxContainer" parent="ui_root/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/authorisation_details/MarginContainer/VBoxContainer/authorisation_selection_vbox/HBoxContainer/PanelContainer/VBoxContainer/MarginContainer" unique_id=1937540063]
+custom_maximum_size = Vector2(212, 105)
 layout_mode = 2
 theme_override_constants/separation = 1
 
@@ -369,6 +383,7 @@ label_settings = SubResource("LabelSettings_g8omu")
 layout_mode = 2
 size_flags_vertical = 1
 label_settings = SubResource("LabelSettings_g8omu")
+autowrap_mode = 3
 
 [node name="Control" type="Control" parent="ui_root/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/authorisation_details/MarginContainer/VBoxContainer/authorisation_selection_vbox/HBoxContainer" unique_id=270815309]
 layout_mode = 2
