@@ -139,8 +139,10 @@ var can_remove_build: bool = true
 
 
 func _ready() -> void:
-	Global.set_random_storage()
 	_set_new_weapon()
+	
+	if Global.at_ship:
+		pick_up_area.monitoring = true
 
 
 ## Handles gravity, movement input, and jumping every physics frame.
@@ -247,7 +249,7 @@ func _action_bar_updating() -> void:
 	if Global.player_mode != Global.PlayerMode.BUILDING:
 		action_bar_output.append(INTERACT_INPUT)
 	
-	if Global.pined_crafts:
+	if Global.pinned_crafts:
 		action_bar_output.append(SHOW_PINNED_INPUT)
 	
 	if not Global.at_ship:

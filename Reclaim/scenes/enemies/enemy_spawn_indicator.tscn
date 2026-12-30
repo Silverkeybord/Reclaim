@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b4omt3c4e0r07"]
 
-[ext_resource type="Material" uid="uid://gnsp7g6ou1o" path="res://advanced_visuals/shaders/enemy_indicator.tres" id="1_b825h"]
+[ext_resource type="Material" uid="uid://gnsp7g6ou1o" path="res://advanced_visuals/shader_materials/enemy_indicator.tres" id="1_b825h"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_g4v7s"]
 

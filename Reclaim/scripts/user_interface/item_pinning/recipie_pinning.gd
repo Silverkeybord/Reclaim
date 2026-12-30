@@ -19,7 +19,7 @@ var last_open_ui_state : bool = false
 
 
 func _ready() -> void:
-	for craft_data : CraftData in Global.pined_crafts:
+	for craft_data : CraftData in Global.pinned_crafts:
 		var new_craft_pin : CraftPinRecipe = craft_pin_recipe_scene.instantiate()
 		var pinned_crafts := pining_vbox.get_children()
 		var child_index := pinned_crafts.size()
@@ -31,7 +31,7 @@ func _ready() -> void:
 		new_craft_pin.craft_data = craft_data
 		pining_vbox.add_child(new_craft_pin)
 		pining_vbox.move_child(new_craft_pin, child_index)
-		Global.pined_crafts[craft_data] = new_craft_pin
+		Global.pinned_crafts[craft_data] = new_craft_pin
 
 
 func _process(_delta: float) -> void:
@@ -65,35 +65,35 @@ func show_or_hide_tween(is_show := true) -> void:
 		TWEEN_TIME
 	)
 	
-	for craft_data in Global.pined_crafts:
-		Global.pined_crafts[craft_data].show_or_hide_tween(is_show)
+	for craft_data in Global.pinned_crafts:
+		Global.pinned_crafts[craft_data].show_or_hide_tween(is_show)
 
 
 func pin_recipe(craft_data : CraftData) -> bool:
 	if (
-		Global.pined_crafts.size() >= MAX_PINNED or 
+		Global.pinned_crafts.size() >= MAX_PINNED or 
 		not craft_data or 
 		not craft_data.crafted_item.key in DataRegistry.items
 	):
 		return false
 	
-	if craft_data in Global.pined_crafts.keys():
-		Global.pined_crafts[craft_data].queue_free()
-		Global.pined_crafts.erase(craft_data)
+	if craft_data in Global.pinned_crafts.keys():
+		Global.pinned_crafts[craft_data].queue_free()
+		Global.pinned_crafts.erase(craft_data)
 		
 	else:
 		var new_craft_pin : CraftPinRecipe = craft_pin_recipe_scene.instantiate()
 		new_craft_pin.craft_data = craft_data
 		
-		var child_index = Global.pined_crafts.size()
+		var child_index = Global.pinned_crafts.size()
 		var required_items = craft_data.requirements.size()
 		
-		for requirment : CraftData in Global.pined_crafts:
+		for requirment : CraftData in Global.pinned_crafts:
 			if requirment.requirements.size() < required_items:
 				child_index -= 1
 		
 		pining_vbox.add_child(new_craft_pin)
 		pining_vbox.move_child(new_craft_pin, child_index)
-		Global.pined_crafts[craft_data] = new_craft_pin
+		Global.pinned_crafts[craft_data] = new_craft_pin
 	
 	return true

@@ -6,7 +6,8 @@ extends Resource
 
 ## the required ship tier to unlock this crafting recipe
 @export_range(1, 8) var required_ship_tier : int = 1
-## a list of requirments derived from "RequirementsTemplate"
+
+## a list of requirments derived from "RequirementsTemplate"s
 @export var requirements : Array[RequirementsTemplate]
 ## the resulting item crafted
 @export var crafted_item : ItemData
@@ -20,7 +21,6 @@ reclaim made by a final year high school student."
 
 ## other requirments
 @export_group("Other Requirments")
-var needed_check := false
 
 ## the authorisation corrorsponding to the receipe
 @export_enum(

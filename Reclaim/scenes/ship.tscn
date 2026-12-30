@@ -6,9 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://p33w1llwyou3" path="res://scenes/interactable/authorisation_table.tscn" id="3_w1oif"]
 [ext_resource type="PackedScene" uid="uid://br62cm1gllm1" path="res://scenes/interactable/deploy_pod.tscn" id="4_m75ec"]
 [ext_resource type="PackedScene" uid="uid://dy5epdlb81c0u" path="res://scenes/interactable/storage_container.tscn" id="5_io440"]
-[ext_resource type="PackedScene" uid="uid://onj6y7orkvbw" path="res://scenes/other/tutorial_arrow.tscn" id="7_3m36u"]
-[ext_resource type="PackedScene" uid="uid://qtk76i5mawjs" path="res://scenes/enemies/drop.tscn" id="8_itrim"]
-[ext_resource type="Resource" uid="uid://sp02wx0d0gfn" path="res://data/items/resources/tier1/dirt.tres" id="9_bseor"]
+[ext_resource type="PackedScene" uid="uid://onj6y7orkvbw" path="res://scenes/tutorial/tutorial_arrow.tscn" id="7_3m36u"]
+[ext_resource type="PackedScene" uid="uid://ssidxe3b4anh" path="res://scenes/tutorial/tutorial_dirt.tscn" id="8_8qiel"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_m75ec"]
 _surfaces = [{
@@ -63,10 +62,7 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.98
 metadata/_edit_lock_ = true
 
 [node name="TutorialArrow" parent="." unique_id=1145567560 instance=ExtResource("7_3m36u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2460151, 3.658867, 7.810231)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.638191, 2.5856237, -7.174856)
 
-[node name="RigidBody3D" parent="." unique_id=1967477221 node_paths=PackedStringArray("player") instance=ExtResource("8_itrim")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.862932, 0.50920486, -7.57093)
-player = NodePath("../CharacterBody3D")
-item_data = ExtResource("9_bseor")
-valid = true
+[node name="tutorial_dirt" parent="." unique_id=2042602159 instance=ExtResource("8_8qiel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.682667, 0.36910987, -7.0836973)

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cub34gfiybx6j"]
 
 [ext_resource type="PackedScene" uid="uid://d4c2q3g4alwri" path="res://3d_assets/other/arrow_indicator_cave.glb" id="1_r253n"]
-[ext_resource type="Material" uid="uid://dwkwps61v6ffm" path="res://advanced_visuals/shaders/arrow_indication_shader.tres" id="2_miynu"]
+[ext_resource type="Material" uid="uid://dwkwps61v6ffm" path="res://advanced_visuals/shader_materials/arrow_indication_shader.tres" id="2_miynu"]
 
 [node name="arrow_indicator_cave" unique_id=1694697007 instance=ExtResource("1_r253n")]
 

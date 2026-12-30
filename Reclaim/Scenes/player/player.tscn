@@ -19,7 +19,7 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_e41v5"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_myrg7"]
-radius = 0.3
+radius = 0.2
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ugbui"]
 radius = 0.3
@@ -195,26 +195,25 @@ z_spring_arm = NodePath("z_axis_spring_arm")
 [node name="z_axis_spring_arm" type="SpringArm3D" parent="spring_arm_piviot" unique_id=1140578964]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 shape = SubResource("SphereShape3D_myrg7")
-spring_length = 0.75
 
 [node name="z_camera_marker" type="Marker3D" parent="spring_arm_piviot/z_axis_spring_arm" unique_id=1072257979]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
 
 [node name="xy_axis_spring_arm" type="SpringArm3D" parent="spring_arm_piviot" unique_id=1859477604]
 shape = SubResource("SphereShape3D_ugbui")
 spring_length = 8.0
 
 [node name="xy_camera_marker" type="Marker3D" parent="spring_arm_piviot/xy_axis_spring_arm" unique_id=38049301]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
 
 [node name="camera_follow" type="Node3D" parent="spring_arm_piviot" unique_id=1474230426 node_paths=PackedStringArray("xy_camera_marker", "z_camera_marker")]
+visible = false
 script = ExtResource("4_ugbui")
 xy_camera_marker = NodePath("../xy_axis_spring_arm/xy_camera_marker")
 z_camera_marker = NodePath("../z_axis_spring_arm/z_camera_marker")
 lerp_power = 14.0
 
 [node name="normal_camera" type="Camera3D" parent="spring_arm_piviot/camera_follow" unique_id=918761004]
-visible = false
 current = true
 
 [node name="aim_ray" type="RayCast3D" parent="spring_arm_piviot/camera_follow" unique_id=49309072]

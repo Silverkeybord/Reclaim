@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://dwm2mxns3x5wt" path="res://scenes/player/player.tscn" id="1_bon3t"]
 [ext_resource type="PackedScene" uid="uid://dy5epdlb81c0u" path="res://scenes/interactable/storage_container.tscn" id="1_ki8jc"]
 [ext_resource type="Script" uid="uid://px213bt1sb4w" path="res://scripts/maps/sector_elements.gd" id="1_uhh8g"]
-[ext_resource type="Material" uid="uid://xekfk3bvcvwr" path="res://advanced_visuals/shaders/shield_shader.tres" id="2_dayam"]
+[ext_resource type="Material" uid="uid://xekfk3bvcvwr" path="res://advanced_visuals/shader_materials/shield_shader.tres" id="2_dayam"]
 [ext_resource type="PackedScene" uid="uid://cm7cq456gvpot" path="res://scenes/interactable/crafting_table.tscn" id="2_xbpq5"]
 [ext_resource type="PackedScene" uid="uid://c08otjhflwli2" path="res://scenes/interactable/extraction_pod.tscn" id="3_d0doy"]
 [ext_resource type="Script" uid="uid://cu1uvrka3a2i5" path="res://scripts/other/top_down_build_camera.gd" id="4_m31r7"]

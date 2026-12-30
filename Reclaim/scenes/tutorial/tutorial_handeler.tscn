@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c4wy018vd3ldc"]
+
+[ext_resource type="Script" uid="uid://cqxj4d0uxwp8f" path="res://scripts/other/tutorial_handeler.gd" id="1_yaeln"]
+
+[node name="tutorial_handeler" type="Node" unique_id=186353522]
+script = ExtResource("1_yaeln")

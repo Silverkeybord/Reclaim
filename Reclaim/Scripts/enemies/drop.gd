@@ -31,6 +31,7 @@ const DEFAULT_ADD_AMOUNT := 1
 @export var item_data : ItemData
 
 @export var mesh : MeshInstance3D
+@export var tutorial_dirt := false
 
 @export_group("Collision Shapes")
 @export var rigid_collision_shape : CollisionShape3D
@@ -38,7 +39,6 @@ const DEFAULT_ADD_AMOUNT := 1
 @export_group("Logic")
 @export var valid : bool = true
 @export var despawn_timer : Timer
-@export var process_freeze_timer : Timer
 
 @export_group("Sounds")
 @export var pickup_sounds : Array[SoundInfo]
@@ -63,7 +63,8 @@ func _ready() -> void:
 	
 	mesh.set_surface_override_material(0, item_data.get_material())
 	
-	_give_random_movement()
+	if not tutorial_dirt:
+		_give_random_movement()
 	
 	# stops the player instantly picking it up while it is still flying out
 	await get_tree().create_timer(PICK_UP_BUFFER).timeout
@@ -86,6 +87,10 @@ func _process(delta: float) -> void:
 			speed = MAX_SPEED
 		
 		if global_position.distance_to(player.global_position) <= speed * delta:
+			# tutorial dirt function
+			if tutorial_dirt and Global.tutorial_stage == 0:
+				Global.tutorial_stage = 1
+			
 			# snaps to the player and deletes once its basically collected
 			global_position = player.global_position
 			linear_velocity = Vector3.ZERO
@@ -123,7 +128,7 @@ func prime_pick_up() -> void:
 	set_process(true)
 
 
-# gives the drop some random upwards movement w
+# gives the drop some random upwards movement
 func _give_random_movement() -> void:
 	var item_size_speed_scale =  max(1, item_data.size.x * DROP_SIZE_SPEED_FACTOR)
 	

@@ -14,6 +14,18 @@
 [ext_resource type="Resource" uid="uid://dindgm06orind" path="res://data/items/resources/tier1/scrap.tres" id="11_cabxx"]
 [ext_resource type="Resource" uid="uid://chj1ni52ke0x5" path="res://data/wave/beach_landing.tres" id="12_cabxx"]
 [ext_resource type="Resource" uid="uid://bqnb5plpyye21" path="res://data/wave/grassland.tres" id="12_qk3uq"]
+[ext_resource type="Resource" uid="uid://byppdxebw1gs6" path="res://data/items/resources/tier2/brick.tres" id="14_0metx"]
+[ext_resource type="Resource" uid="uid://cuij8c6b5xgqd" path="res://data/items/resources/tier2/copper.tres" id="15_mgfqv"]
+[ext_resource type="Resource" uid="uid://d0c8fedifhdn" path="res://data/items/resources/tier2/coal.tres" id="16_hpbsx"]
+[ext_resource type="Resource" uid="uid://ke1h4l1ko4bj" path="res://data/items/resources/tier1/basic_material.tres" id="17_ahi47"]
+[ext_resource type="Resource" uid="uid://djc6ddyy1k1dm" path="res://data/wave/hills.tres" id="18_djxg4"]
+[ext_resource type="Resource" uid="uid://dlayxbcvagl5x" path="res://data/wave/revine.tres" id="19_myyi3"]
+[ext_resource type="Resource" uid="uid://cpmjc10cjkpdb" path="res://data/items/resources/tier3/concrete.tres" id="20_fpqaj"]
+[ext_resource type="Resource" uid="uid://c5otcno2tqgbt" path="res://data/items/resources/tier2/construction_material.tres" id="21_njiw5"]
+[ext_resource type="Resource" uid="uid://bupoi3aad1qr7" path="res://data/items/resources/tier2/rubber.tres" id="22_f26fn"]
+[ext_resource type="Resource" uid="uid://becd6j5ljs2es" path="res://data/items/resources/tier3/iron.tres" id="23_jcpw0"]
+[ext_resource type="Resource" uid="uid://blcfdw6vvcnl3" path="res://data/wave/drylands.tres" id="24_18uk8"]
+[ext_resource type="Resource" uid="uid://cyhafwg4m062t" path="res://data/wave/lake.tres" id="25_rs660"]
 
 [sub_resource type="Resource" id="Resource_r0tvm"]
 script = ExtResource("2_fx25p")
@@ -87,12 +99,112 @@ requirments = Array[ExtResource("2_fx25p")]([SubResource("Resource_4mme5"), SubR
 unlocks = Array[ExtResource("3_36457")]([SubResource("Resource_b8akh"), SubResource("Resource_yduy7")])
 metadata/_custom_type_script = "uid://bfg6owh4kyadi"
 
+[sub_resource type="Resource" id="Resource_5ubty"]
+script = ExtResource("2_fx25p")
+item = ExtResource("6_cabxx")
+amount = 50
+metadata/_custom_type_script = "uid://c20f7di5awcc0"
+
+[sub_resource type="Resource" id="Resource_uujnl"]
+script = ExtResource("2_fx25p")
+item = ExtResource("7_oycck")
+amount = 50
+metadata/_custom_type_script = "uid://c20f7di5awcc0"
+
+[sub_resource type="Resource" id="Resource_g00n8"]
+script = ExtResource("2_fx25p")
+item = ExtResource("14_0metx")
+amount = 20
+metadata/_custom_type_script = "uid://c20f7di5awcc0"
+
+[sub_resource type="Resource" id="Resource_1k27u"]
+script = ExtResource("2_fx25p")
+item = ExtResource("15_mgfqv")
+amount = 10
+metadata/_custom_type_script = "uid://c20f7di5awcc0"
+
+[sub_resource type="Resource" id="Resource_2n03r"]
+script = ExtResource("2_fx25p")
+item = ExtResource("16_hpbsx")
+amount = 10
+metadata/_custom_type_script = "uid://c20f7di5awcc0"
+
+[sub_resource type="Resource" id="Resource_sb5f1"]
+script = ExtResource("2_fx25p")
+item = ExtResource("17_ahi47")
+amount = 10
+metadata/_custom_type_script = "uid://c20f7di5awcc0"
+
+[sub_resource type="Resource" id="Resource_tjs2f"]
+script = ExtResource("3_36457")
+unlock_type = 0
+unlock_data = ExtResource("18_djxg4")
+metadata/_custom_type_script = "uid://cd702x671kf7o"
+
+[sub_resource type="Resource" id="Resource_ebo2v"]
+script = ExtResource("3_36457")
+unlock_type = 0
+unlock_data = ExtResource("19_myyi3")
+metadata/_custom_type_script = "uid://cd702x671kf7o"
+
 [sub_resource type="Resource" id="Resource_snd8g"]
 script = ExtResource("1_s7wpj")
+requirments = Array[ExtResource("2_fx25p")]([SubResource("Resource_5ubty"), SubResource("Resource_uujnl"), SubResource("Resource_g00n8"), SubResource("Resource_1k27u"), SubResource("Resource_2n03r"), SubResource("Resource_sb5f1")])
+unlocks = Array[ExtResource("3_36457")]([SubResource("Resource_tjs2f"), SubResource("Resource_ebo2v")])
 metadata/_custom_type_script = "uid://bfg6owh4kyadi"
+
+[sub_resource type="Resource" id="Resource_63g6n"]
+script = ExtResource("2_fx25p")
+item = ExtResource("15_mgfqv")
+amount = 50
+metadata/_custom_type_script = "uid://c20f7di5awcc0"
+
+[sub_resource type="Resource" id="Resource_1sxga"]
+script = ExtResource("2_fx25p")
+item = ExtResource("17_ahi47")
+amount = 20
+metadata/_custom_type_script = "uid://c20f7di5awcc0"
+
+[sub_resource type="Resource" id="Resource_ylusa"]
+script = ExtResource("2_fx25p")
+item = ExtResource("20_fpqaj")
+amount = 20
+metadata/_custom_type_script = "uid://c20f7di5awcc0"
+
+[sub_resource type="Resource" id="Resource_1k70r"]
+script = ExtResource("2_fx25p")
+item = ExtResource("21_njiw5")
+amount = 5
+metadata/_custom_type_script = "uid://c20f7di5awcc0"
+
+[sub_resource type="Resource" id="Resource_ffh4w"]
+script = ExtResource("2_fx25p")
+item = ExtResource("22_f26fn")
+amount = 10
+metadata/_custom_type_script = "uid://c20f7di5awcc0"
+
+[sub_resource type="Resource" id="Resource_jid2g"]
+script = ExtResource("2_fx25p")
+item = ExtResource("23_jcpw0")
+amount = 10
+metadata/_custom_type_script = "uid://c20f7di5awcc0"
+
+[sub_resource type="Resource" id="Resource_oh7vh"]
+script = ExtResource("3_36457")
+unlock_type = 0
+unlock_data = ExtResource("24_18uk8")
+metadata/_custom_type_script = "uid://cd702x671kf7o"
+
+[sub_resource type="Resource" id="Resource_swuf7"]
+script = ExtResource("3_36457")
+unlock_type = 0
+unlock_data = ExtResource("25_rs660")
+metadata/_custom_type_script = "uid://cd702x671kf7o"
 
 [sub_resource type="Resource" id="Resource_lmiet"]
 script = ExtResource("1_s7wpj")
+requirments = Array[ExtResource("2_fx25p")]([SubResource("Resource_63g6n"), SubResource("Resource_1sxga"), SubResource("Resource_ylusa"), SubResource("Resource_1k70r"), SubResource("Resource_ffh4w"), SubResource("Resource_jid2g")])
+unlocks = Array[ExtResource("3_36457")]([SubResource("Resource_oh7vh"), SubResource("Resource_swuf7")])
 metadata/_custom_type_script = "uid://bfg6owh4kyadi"
 
 [sub_resource type="Resource" id="Resource_xby84"]

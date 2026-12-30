@@ -2,7 +2,7 @@ shader_type spatial;
 
 // AI GENERATED 
 
-render_mode blend_add, unshaded, shadows_disabled, vertex_lighting;
+render_mode blend_add, unshaded, shadows_disabled, vertex_lighting, depth_test_disabled;
 
 uniform vec4 arrow_color : source_color = vec4(1.0, 1.0, 1.0, 1.0);
 

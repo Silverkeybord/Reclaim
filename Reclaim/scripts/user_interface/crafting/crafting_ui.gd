@@ -254,7 +254,7 @@ func load_crafting() -> void:
 	if Global.council_authorisations.get(auth_ship_tier.key) == null:
 		push_error(ERR_MISSING_AUTHORITY % auth_ship_tier.key)
 		return
-
+	
 	for recipe_key : String in DataRegistry.crafting:
 		var recipe : CraftData = DataRegistry.crafting[recipe_key]
 		
@@ -438,7 +438,7 @@ func display_requirements_for(craft_data : CraftData, can_craft : bool) -> void:
 	craft_button.disabled = not can_craft
 	
 	# pining color updating
-	if craft_data in Global.pined_crafts.keys():
+	if craft_data in Global.pinned_crafts.keys():
 		craft_pin_texture.modulate = RECIPE_PIN_PINED_COLOR
 	else:
 		craft_pin_texture.modulate = RECIPE_PIN_NORMAL_COLOR
@@ -528,7 +528,7 @@ func _on_pin_recpie_pressed() -> void:
 	if current_displayed_requirments:
 		recpie_pinning.pin_recipe(current_displayed_requirments)
 	
-	if current_displayed_requirments in Global.pined_crafts.keys():
+	if current_displayed_requirments in Global.pinned_crafts.keys():
 		craft_pin_texture.modulate = RECIPE_PIN_PINED_COLOR
 	else:
 		craft_pin_texture.modulate = RECIPE_PIN_NORMAL_COLOR

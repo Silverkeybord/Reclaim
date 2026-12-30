@@ -50,6 +50,7 @@ metadata/_custom_type_script = "uid://br78q44p6grd3"
 size = Vector3(0.4, 0.4, 0.4)
 
 [sub_resource type="BoxMesh" id="BoxMesh_bjc4i"]
+size = Vector3(0.4, 0.4, 0.4)
 
 [node name="RigidBody3D" type="RigidBody3D" unique_id=1967477221 node_paths=PackedStringArray("mesh", "rigid_collision_shape", "despawn_timer") groups=["drops"]]
 collision_layer = 0
@@ -58,7 +59,6 @@ gravity_scale = 3.5
 script = ExtResource("1_aphvy")
 mesh = NodePath("MeshInstance3D")
 rigid_collision_shape = NodePath("CollisionShape3D")
-valid = null
 despawn_timer = NodePath("despawn_timer")
 pickup_sounds = Array[ExtResource("2_3ca3l")]([SubResource("Resource_v7v3a"), SubResource("Resource_6slhu"), SubResource("Resource_pjqfc"), SubResource("Resource_uh1hx"), SubResource("Resource_mhlrs"), SubResource("Resource_dwcul")])
 

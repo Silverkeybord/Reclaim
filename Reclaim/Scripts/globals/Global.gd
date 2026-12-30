@@ -28,7 +28,11 @@ enum PlayerMode {
 	INSTALLING
 }
 
-
+enum PinnedState {
+	CLOSED,
+	CRAFT_OPEN,
+	AUTHORIZATION_OPEN
+}
 
 # =============================================================================
 # CONSTANTS
@@ -193,7 +197,9 @@ var extraction_open := false
 var crafting_pin_open := false
 var authorization_open := false
 
-var pined_crafts : Dictionary
+var pinned_crafts : Dictionary = {}
+var pinned_authorisations : Dictionary = {}
+var pinned_state : PinnedState = PinnedState.CLOSED
 
 # SECTOR RELATED ------------------------------------------------------------
 var selected_sector : String
@@ -345,3 +351,4 @@ func reset_game() -> void:
 	get_tree().quit()
 	
 	return
+ 
