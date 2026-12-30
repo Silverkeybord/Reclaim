@@ -33,9 +33,11 @@ var last_top_view := false
 
 func _ready() -> void:
 	var shield_strength_level = Global.council_authorisations[shield_authorisation.key] as int
-	var auth_level := shield_authorisation.levels[shield_strength_level - 1]
-	var shield_health_stat := auth_level.unlocks[SHIELD_HEALTH_STAT_INDEX].stat_value
-	max_shield_health = shield_health_stat
+	# level 0 has no upgrade yet, so it keeps the starting max_shield_health
+	if shield_strength_level > 0:
+		var auth_level := shield_authorisation.levels[shield_strength_level - 1]
+		max_shield_health = auth_level.unlocks[SHIELD_HEALTH_STAT_INDEX].stat_value
+	
 	shield_health = max_shield_health
 	heal_timer.wait_time = heal_interval
 

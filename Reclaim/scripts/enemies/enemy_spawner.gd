@@ -88,6 +88,8 @@ func _start_clearing_phase() -> void:
 
 func _start_sector_cleared_phase() -> void:
 	wave_state = WaveState.SECTOR_CLEARED
+	Global.mark_sector_cleared(wave_data.key)
+	
 	if wave_data.clear_spawning:
 		current_spawn_section = wave_data.clear_spawning
 		spawn_timer.start(current_spawn_section.spawn_interval)

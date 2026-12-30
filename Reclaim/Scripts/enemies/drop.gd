@@ -52,8 +52,10 @@ var speed : float = 3.0
 
 
 func _ready() -> void:
-	despawn_timer.wait_time = TIER_DESPAWN_MULT * item_data.tier
-	despawn_timer.start()
+	# the tutorial dirt waits for the player, so it never despawns
+	if not tutorial_dirt:
+		despawn_timer.wait_time = TIER_DESPAWN_MULT * item_data.tier
+		despawn_timer.start()
 	
 	mesh.mesh = mesh.mesh.duplicate()
 	rigid_collision_shape.shape = rigid_collision_shape.shape.duplicate()
@@ -145,8 +147,8 @@ func _give_random_movement() -> void:
 	angular_velocity = Vector3(x_ang, y_ang, z_ang) * item_size_speed_scale
 
 
-# add the drop into the storage of the player
+# add the drop into the ship or sector storage bassed on where the player is
 func _pick_up() -> void:
 	HelperFunctions.spawn_temp_sound(pickup_sounds.pick_random())
-	HelperFunctions.add_item_to_storage(item_data, DEFAULT_ADD_AMOUNT, Global.sector_storage)
+	HelperFunctions.add_item_to_storage(item_data, DEFAULT_ADD_AMOUNT)
 	player.item_notif_controller.add_notif(item_data)

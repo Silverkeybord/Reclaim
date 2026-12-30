@@ -228,10 +228,12 @@ func load_extraction_cells() -> void:
 
 # Extract and Cancel Buttons --------------------------------------------------
 func _on_extract_button_pressed() -> void:
-	close_ui(true)
 	if Global.at_ship:
+		# close_ui() would put the deploying items back on the ship and copy them
+		_set_open_or_close(false)
 		pod.deploy()
 	else:
+		close_ui(true)
 		pod.extract()
 
 

@@ -50,6 +50,7 @@ const DEFAULT_SECTOR_PATH: PackedScene = SECTORS["remote_island"]
 # SAVE AND LOADING ---------------------------------------------------------
 const SAVE_SHIP_STORAGE_KEY: String = "ship_storage"
 const SAVE_CUBITS_KEY: String = "cubits"
+const SAVE_CLEARED_SECTORS_KEY: String = "cleared_sectors"
 
 # UPGRADES
 const SAVE_COUNCIL_AUTHORIZATION_KEY: String = "council_authorization"
@@ -206,6 +207,8 @@ var selected_sector : String
 var selected_sector_path : PackedScene = DEFAULT_SECTOR_PATH
 var shield_overdrive : bool = false 
 var just_extracted : bool = false
+## Keys of every sector the player has beaten
+var cleared_sectors : Array = []
 
 # ENEMIES
 var enemies: int = 0
@@ -269,6 +272,18 @@ func set_time_scale(time_scale := 1.0) -> void:
 
 
 # =============================================================================
+# SECTOR PROGRESS
+# =============================================================================
+## Remembers that a sector has been beaten and saves it straight away
+func mark_sector_cleared(sector_key: String) -> void:
+	if sector_key in cleared_sectors:
+		return
+	
+	cleared_sectors.append(sector_key)
+	save_game()
+
+
+# =============================================================================
 # SAVING, LOADING, AND RESETING GAME DATA
 # =============================================================================
 ## Saves the current game data to the path
@@ -278,9 +293,15 @@ func save_game() -> void:
 		push_error(ERR_SAVE_WRITE % SAVE_PATH)
 		return
 	
+	# Runs are not saved, so quitting in a sector gives back what was deployed
+	var saved_ship_storage := ship_storage
+	if not at_ship:
+		saved_ship_storage = HelperFunctions.merge_storage(ship_storage, deploy_storage)
+	
 	var save_data := {
-		SAVE_SHIP_STORAGE_KEY: ship_storage,
+		SAVE_SHIP_STORAGE_KEY: saved_ship_storage,
 		SAVE_CUBITS_KEY: cubits,
+		SAVE_CLEARED_SECTORS_KEY: cleared_sectors,
 		SAVE_COUNCIL_AUTHORIZATION_KEY: council_authorisations,
 		SAVE_SETTINGS_KEY: {
 			SAVE_SENSIVITY_KEY: sensitivity,
@@ -320,6 +341,9 @@ func load_game() -> void:
 	
 	# Cubits -----------------------------------------------------------------
 	cubits = int(data.get(SAVE_CUBITS_KEY, cubits))
+	
+	# Cleared sectors --------------------------------------------------------
+	cleared_sectors = data.get(SAVE_CLEARED_SECTORS_KEY, [])
 	
 	# Council Authorisation -------------------------------------------------
 	council_authorisations = data.get(SAVE_COUNCIL_AUTHORIZATION_KEY, council_authorisations)

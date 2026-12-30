@@ -28,7 +28,9 @@ func deploy() -> void:
 	color_rect.visible = true
 	var fade_in_tween = create_tween()
 	fade_in_tween.tween_property(color_rect, PROP_MODULATE, NORMAL_MODULATE, FADE_TIME)
-	Global.sector_storage = Global.deploy_storage
+	
+	# deploy_storage stays as a record of what left the ship until the player is back
+	Global.sector_storage = Global.deploy_storage.duplicate(true)
 	
 	await fade_in_tween.finished
 	color_rect.visible = false

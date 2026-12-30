@@ -116,6 +116,7 @@ func start_animation(animation_name : StringName) -> void:
 
 func change_to_ship() -> void:
 	Global.at_ship = true
+	Global.deploy_storage = HelperFunctions.get_clean_storage()
 	get_tree().change_scene_to_packed(SHIP_SCENE)
 
 
