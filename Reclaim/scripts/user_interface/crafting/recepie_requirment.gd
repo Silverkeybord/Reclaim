@@ -4,12 +4,10 @@ extends PanelContainer
 const PANEL_NAME := "panel"
 const STYLE_KEY := "style"
 const LABEL_FORMAT := "%s/%s %s"
-const SLASH_TEXT := "/"
 const HAVE_INDICATIONS : Dictionary = {
 	false : preload("res://2d_assets/crafting/not_enough_resources.png"),
 	true : preload("res://2d_assets/crafting/enough_resources.png")
 }
-const SPACE_TEXT := " "
 const DEFAULT_CRAFT_MULT := 1
 
 @export var item_data : ItemData

@@ -1,0 +1,416 @@
+[gd_scene format=3 uid="uid://dxb4bka5q7f4t"]
+
+[ext_resource type="Script" uid="uid://bq14v58xrunkp" path="res://scripts/user_interface/game_play/pause_menu.gd" id="1_yasr7"]
+[ext_resource type="Texture2D" uid="uid://dkttbw1dr5i57" path="res://2d_assets/pause/untoggled_icon.png" id="2_iv7aa"]
+[ext_resource type="Texture2D" uid="uid://bfm2gf7iq5eix" path="res://2d_assets/pause/pause_back_blur.png" id="2_qheht"]
+[ext_resource type="Texture2D" uid="uid://bhw24wvgh1pb" path="res://2d_assets/pause/pause_background.png" id="3_irus0"]
+[ext_resource type="FontFile" uid="uid://diyn7dgnn7yw2" path="res://other_assets/fonts/just_sans/JUST Sans ExBold.otf" id="4_irus0"]
+[ext_resource type="Texture2D" uid="uid://b8sd6n548cu1l" path="res://2d_assets/pause/pause_button_img.png" id="5_w0kvp"]
+[ext_resource type="Texture2D" uid="uid://owgtuxeau3us" path="res://2d_assets/pause/toggled_icon.png" id="6_w0kvp"]
+[ext_resource type="Texture2D" uid="uid://3vf3qoshemvd" path="res://2d_assets/pause/unactive_grabber.png" id="7_75gvq"]
+[ext_resource type="Texture2D" uid="uid://sl48hcakk51m" path="res://2d_assets/pause/active_grabber.png" id="8_iv7aa"]
+[ext_resource type="FontFile" uid="uid://q3206aq7b5tl" path="res://other_assets/fonts/uni_sans/Uni Sans Heavy.otf" id="10_75gvq"]
+[ext_resource type="Script" uid="uid://clkeopwsevljj" path="res://scripts/user_interface/general_ui/expand_buttons.gd" id="11_iv7aa"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g4v7s"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bcmvr"]
+font = ExtResource("4_irus0")
+font_size = 40
+font_color = Color(0.2901961, 0.3019608, 0.31764707, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yf5fn"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_attwk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qtm7a"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_75gvq"]
+font = ExtResource("4_irus0")
+font_size = 28
+font_color = Color(0.2901961, 0.3019608, 0.31764707, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_57qmd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_75gvq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iv7aa"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_iv7aa"]
+font = ExtResource("4_irus0")
+font_size = 20
+font_color = Color(0.3882353, 0.3882353, 0.3882353, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gijfb"]
+content_margin_top = 6.0
+content_margin_bottom = 6.0
+bg_color = Color(0.8509804, 0.8509804, 0.8509804, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.47058824, 0.47058824, 0.47058824, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d0u6y"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3gngh"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fcnqv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g4v7s"]
+bg_color = Color(0.8732979, 0.8732986, 0.87329817, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.69826937, 0.6982693, 0.6982693, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_attwk"]
+font = ExtResource("4_irus0")
+font_size = 14
+font_color = Color(0.2901961, 0.3019608, 0.31764707, 1)
+
+[node name="pause_menu" type="CanvasLayer" unique_id=774636245 node_paths=PackedStringArray("sensitivity_slider", "sensitivity_line_edit", "action_bars_texture_rect", "fps_texture_rect", "delete_timer", "delete_lable")]
+process_mode = 3
+layer = 5
+visible = false
+script = ExtResource("1_yasr7")
+sensitivity_slider = NodePath("Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/sensitivity/HSlider")
+sensitivity_line_edit = NodePath("Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/sensitivity/LineEdit")
+action_bars_texture_rect = NodePath("Control/PanelContainer/MarginContainer/VBoxContainer/toggles/toggle_action_bar/HBoxContainer/TextureRect")
+fps_texture_rect = NodePath("Control/PanelContainer/MarginContainer/VBoxContainer/toggles/toggle_show_fps/HBoxContainer/TextureRect")
+delete_timer = NodePath("delete_timer")
+delete_lable = NodePath("Control/delete_save/delete_lable")
+untoggled_texture = ExtResource("2_iv7aa")
+toggled_texture = ExtResource("6_w0kvp")
+
+[node name="Control" type="Control" parent="." unique_id=1606044641]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="back_blur" type="TextureRect" parent="Control" unique_id=884249937]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("2_qheht")
+
+[node name="PanelContainer" type="PanelContainer" parent="Control" unique_id=1245753146]
+custom_minimum_size = Vector2(368, 458)
+custom_maximum_size = Vector2(368, 458)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -184.0
+offset_top = -229.0
+offset_right = 184.0
+offset_bottom = 229.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_g4v7s")
+
+[node name="background" type="TextureRect" parent="Control/PanelContainer" unique_id=661285744]
+layout_mode = 2
+texture = ExtResource("3_irus0")
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/PanelContainer" unique_id=861877766]
+layout_mode = 2
+theme_override_constants/margin_left = 23
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 23
+theme_override_constants/margin_bottom = 23
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MarginContainer" unique_id=1175674949]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=454108040]
+layout_mode = 2
+text = "Pause Menu"
+label_settings = SubResource("LabelSettings_bcmvr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Control/PanelContainer/MarginContainer/VBoxContainer/Label" unique_id=1168888689]
+custom_minimum_size = Vector2(320, 10)
+custom_maximum_size = Vector2(320, 10)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 4.0
+offset_top = 51.0
+offset_right = -4.0
+offset_bottom = 61.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=1679097907]
+custom_maximum_size = Vector2(-1, 274)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_top = 33
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer" unique_id=1377713222]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="continue_button" type="Button" parent="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1205859067]
+texture_filter = 1
+custom_minimum_size = Vector2(180, 60)
+custom_maximum_size = Vector2(180, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+theme_override_styles/normal = SubResource("StyleBoxEmpty_yf5fn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_attwk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_qtm7a")
+text = "Continue"
+icon = ExtResource("5_w0kvp")
+script = ExtResource("11_iv7aa")
+
+[node name="Label" type="Label" parent="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/continue_button" unique_id=1368226046]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Continue"
+label_settings = SubResource("LabelSettings_75gvq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="save_button" type="Button" parent="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=884388448]
+texture_filter = 1
+custom_minimum_size = Vector2(180, 60)
+custom_maximum_size = Vector2(180, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+theme_override_styles/normal = SubResource("StyleBoxEmpty_yf5fn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_attwk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_qtm7a")
+text = "Continue"
+icon = ExtResource("5_w0kvp")
+script = ExtResource("11_iv7aa")
+
+[node name="Label" type="Label" parent="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/save_button" unique_id=606766851]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Save"
+label_settings = SubResource("LabelSettings_75gvq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="exit_button" type="Button" parent="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1418727575]
+texture_filter = 1
+custom_minimum_size = Vector2(180, 60)
+custom_maximum_size = Vector2(180, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+offset_transform_enabled = true
+theme_override_styles/normal = SubResource("StyleBoxEmpty_yf5fn")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_attwk")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_qtm7a")
+text = "Continue"
+icon = ExtResource("5_w0kvp")
+script = ExtResource("11_iv7aa")
+
+[node name="Label" type="Label" parent="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/exit_button" unique_id=1702995067]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Exit"
+label_settings = SubResource("LabelSettings_75gvq")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="toggles" type="HBoxContainer" parent="Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=1428105534]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+theme_override_constants/separation = 33
+
+[node name="toggle_action_bar" type="Button" parent="Control/PanelContainer/MarginContainer/VBoxContainer/toggles" unique_id=1774345277]
+custom_minimum_size = Vector2(148, 0)
+custom_maximum_size = Vector2(148, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_57qmd")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_75gvq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_iv7aa")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/PanelContainer/MarginContainer/VBoxContainer/toggles/toggle_action_bar" unique_id=299864477]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="TextureRect" type="TextureRect" parent="Control/PanelContainer/MarginContainer/VBoxContainer/toggles/toggle_action_bar/HBoxContainer" unique_id=826611641]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("6_w0kvp")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="Control/PanelContainer/MarginContainer/VBoxContainer/toggles/toggle_action_bar/HBoxContainer" unique_id=316319980]
+layout_mode = 2
+text = "Action Bar"
+label_settings = SubResource("LabelSettings_iv7aa")
+
+[node name="toggle_show_fps" type="Button" parent="Control/PanelContainer/MarginContainer/VBoxContainer/toggles" unique_id=1972113380]
+custom_minimum_size = Vector2(140, 0)
+custom_maximum_size = Vector2(140, -1)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxEmpty_57qmd")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_75gvq")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_iv7aa")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/PanelContainer/MarginContainer/VBoxContainer/toggles/toggle_show_fps" unique_id=1795711595]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="TextureRect" type="TextureRect" parent="Control/PanelContainer/MarginContainer/VBoxContainer/toggles/toggle_show_fps/HBoxContainer" unique_id=1719057655]
+texture_filter = 1
+layout_mode = 2
+texture = ExtResource("6_w0kvp")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="Control/PanelContainer/MarginContainer/VBoxContainer/toggles/toggle_show_fps/HBoxContainer" unique_id=1969433081]
+layout_mode = 2
+text = "Show FPS"
+label_settings = SubResource("LabelSettings_iv7aa")
+
+[node name="MarginContainer2" type="MarginContainer" parent="Control/PanelContainer/MarginContainer/VBoxContainer" unique_id=1446802511]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+
+[node name="sensitivity" type="HBoxContainer" parent="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2" unique_id=1007311866]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_override_constants/separation = 11
+
+[node name="sensitivity" type="Label" parent="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/sensitivity" unique_id=540411141]
+layout_mode = 2
+text = "Sensitivity"
+label_settings = SubResource("LabelSettings_iv7aa")
+
+[node name="HSlider" type="HSlider" parent="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/sensitivity" unique_id=583399253]
+texture_filter = 1
+custom_minimum_size = Vector2(130, 0)
+custom_maximum_size = Vector2(130, -1)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/grabber_offset = 0
+theme_override_icons/grabber = ExtResource("7_75gvq")
+theme_override_icons/grabber_highlight = ExtResource("8_iv7aa")
+theme_override_icons/grabber_disabled = ExtResource("7_75gvq")
+theme_override_styles/slider = SubResource("StyleBoxFlat_gijfb")
+min_value = 0.05
+max_value = 2.0
+step = 0.05
+value = 0.05
+
+[node name="LineEdit" type="LineEdit" parent="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/sensitivity" unique_id=624836745]
+custom_maximum_size = Vector2(45, 30)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0.3882353, 0.3882353, 0.3882353, 1)
+theme_override_colors/font_uneditable_color = Color(0.3882353, 0.3882353, 0.3882353, 1)
+theme_override_fonts/font = ExtResource("10_75gvq")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_d0u6y")
+theme_override_styles/read_only = SubResource("StyleBoxEmpty_3gngh")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_fcnqv")
+text = "0.85"
+max_length = 4
+context_menu_enabled = false
+
+[node name="delete_save" type="Button" parent="Control" unique_id=845862017]
+custom_minimum_size = Vector2(140, 40)
+custom_maximum_size = Vector2(140, 40)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -149.0
+offset_top = -49.0
+offset_right = -9.0
+offset_bottom = -9.0
+grow_horizontal = 0
+grow_vertical = 0
+offset_transform_enabled = true
+theme_override_styles/normal = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_g4v7s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_g4v7s")
+script = ExtResource("11_iv7aa")
+
+[node name="delete_lable" type="Label" parent="Control/delete_save" unique_id=576659446]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Delete Save"
+label_settings = SubResource("LabelSettings_attwk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="delete_timer" type="Timer" parent="." unique_id=637274480]
+wait_time = 5.0
+
+[connection signal="mouse_entered" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/continue_button" to="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/continue_button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/continue_button" to="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/continue_button" method="_on_mouse_exited"]
+[connection signal="pressed" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/continue_button" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/continue_button" to="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/continue_button" method="_on_pressed"]
+[connection signal="mouse_entered" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/save_button" to="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/save_button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/save_button" to="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/save_button" method="_on_mouse_exited"]
+[connection signal="pressed" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/save_button" to="." method="_on_save_button_pressed"]
+[connection signal="pressed" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/save_button" to="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/save_button" method="_on_pressed"]
+[connection signal="mouse_entered" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/exit_button" to="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/exit_button" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/exit_button" to="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/exit_button" method="_on_mouse_exited"]
+[connection signal="pressed" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/exit_button" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/exit_button" to="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/exit_button" method="_on_pressed"]
+[connection signal="pressed" from="Control/PanelContainer/MarginContainer/VBoxContainer/toggles/toggle_action_bar" to="." method="_on_toggle_action_bar_pressed"]
+[connection signal="pressed" from="Control/PanelContainer/MarginContainer/VBoxContainer/toggles/toggle_show_fps" to="." method="_on_toggle_show_fps_pressed"]
+[connection signal="drag_ended" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/sensitivity/HSlider" to="." method="_on_h_slider_drag_ended"]
+[connection signal="drag_started" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/sensitivity/HSlider" to="." method="_on_h_slider_drag_started"]
+[connection signal="editing_toggled" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/sensitivity/LineEdit" to="." method="_on_line_edit_editing_toggled"]
+[connection signal="text_submitted" from="Control/PanelContainer/MarginContainer/VBoxContainer/MarginContainer2/sensitivity/LineEdit" to="." method="_on_line_edit_text_submitted"]
+[connection signal="mouse_entered" from="Control/delete_save" to="Control/delete_save" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Control/delete_save" to="Control/delete_save" method="_on_mouse_exited"]
+[connection signal="pressed" from="Control/delete_save" to="." method="_on_delete_save_pressed"]
+[connection signal="pressed" from="Control/delete_save" to="Control/delete_save" method="_on_pressed"]
+[connection signal="timeout" from="delete_timer" to="." method="_on_delete_timer_timeout"]

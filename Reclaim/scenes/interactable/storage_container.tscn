@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dy5epdlb81c0u"]
 
 [ext_resource type="Script" uid="uid://n4ihlnrb5gtl" path="res://scripts/interactable/storage_container.gd" id="1_a6e61"]
-[ext_resource type="PackedScene" uid="uid://bb8wmb84lf1st" path="res://scenes/user_interface/storage_ui.tscn" id="2_fagfq"]
+[ext_resource type="PackedScene" uid="uid://bb8wmb84lf1st" path="res://scenes/user_interface/storage/storage_ui.tscn" id="2_fagfq"]
 [ext_resource type="PackedScene" uid="uid://c33rgsrab8a51" path="res://3d_assets/interactables/storage_container.glb" id="3_fagfq"]
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_2ub6x"]

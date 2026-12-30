@@ -6,7 +6,6 @@ const SCALE_KEY := "scale"
 const MODULATE_KEY := "modulate"
 const POSITION_KEY := "position"
 
-const HIDE_POSITION := Vector2(0, 0)
 
 const BUILDING_CELLS := {
 	1: preload("res://2d_assets/building/building_rough_cell.png"),
@@ -119,5 +118,3 @@ func _hide_cell() -> void:
 	visible = false
 
 
-func _show_cell() -> void:
-	visible = amount > 0

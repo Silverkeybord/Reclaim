@@ -44,10 +44,14 @@ var tiers_included := {
 
 func update_weight_label() -> void:
 	weight = 0
+	var storage := HelperFunctions.get_current_storage()
 	
-	for tier in Global.sector_storage:
+	for tier in storage:
 		if tiers_included[tier]:
-			for item_name in Global.sector_storage[tier]:
+			for item_name in storage[tier]:
+				if not DataRegistry.items.has(item_name):
+					continue
+				
 				var item_data : ItemData = DataRegistry.items[item_name]
 				var item_amount : int = 0
 				var item_weight : int = 0
@@ -63,7 +67,7 @@ func update_weight_label() -> void:
 						if not modules_included:
 							continue
 				
-				item_amount = Global.sector_storage[tier][item_data.key]
+				item_amount = storage[tier][item_data.key]
 				item_weight = DataRegistry.items[item_data.key].weight
 				weight += item_amount * item_weight
 	

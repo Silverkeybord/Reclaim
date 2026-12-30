@@ -2,7 +2,7 @@ class_name ItemNotifController
 extends Control
 
 const MAX_NOTIF : int = 15
-const ITEM_NOTIF_SCENE : PackedScene = preload("res://scenes/user_interface/items/item_notif.tscn")
+const ITEM_NOTIF_SCENE : PackedScene = preload("res://scenes/user_interface/game_play/item_notif.tscn")
 const DEFAULT_ITEM_AMOUNT := 1
 
 @export var build_selection : BuildSelection

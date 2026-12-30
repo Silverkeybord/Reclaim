@@ -8,12 +8,21 @@ This game is currently in late alpha development, approaching the vertical slice
 
 * **Movement:** `WASD`
 * **Look:** Mouse
-* **Zoom:** Scroll wheel (or window resizing)
+* **Zoom:** Scroll wheel
+* **Jump:** `Space`
+* **Pause:** `Esc`
+* **Show or Hide the Mouse:** `Shift + P`
 * **Interact:** Interaction key (`E`)
 * **Area Travel:** Navigate between the **Sector** and the **Ship** using Deployment and Extraction pods.
-* **Player Modes:** Change player modes from shooting to building and installation(development) using 1, 2, 3.
+* **Player Modes:** `1` for shooting and `2` for building. Installation mode is still in development.
+* **Shoot:** Left click in shooting mode
+* **Place / Pick Up a Build:** Left click / right click in building mode
+* **Change Selected Build:** Scroll wheel in building mode
+* **Top Down Build View:** `F` in building mode
+* **Show Pinned Recipes:** `Tab`
 
 ### Interactable Objects
+* **Authorisation Table** (ship only)
 * **Crafting Table**
 * **Storage Container**
 * **Deploy Pod**
@@ -32,6 +41,10 @@ This game is currently in late alpha development, approaching the vertical slice
 * Supports batch crafting options: craft single, multiple, or max items.
 * Player movement is disabled while inside the Crafting UI.
 * Includes an in-UI **Help Icon** for quick usage instructions.
+
+### Council Authorisation UI
+* Spend items to upgrade things like the ship tier, shield strength and extraction capacity.
+* Higher ship tiers show more upgrades.
 
 ### Extraction UI
 * Transfer items back and forth between **Sector Storage** and **Extraction Storage**.
@@ -54,4 +67,5 @@ This game is currently in late alpha development, approaching the vertical slice
 
 ### Gameplay Loop & Enemy Scaling
 * Engage enemies, shoot, and gather resource drops.
-* Enemies scale dynamically in difficulty as you continually progress through sectors.
+* Enemies get harder with each wave in a sector.
+* If the shield breaks, a countdown starts and the pod flies home with the best items that fit.

@@ -20,6 +20,9 @@ var final_craft_time: float = 0.0
 
 
 func _ready() -> void:
+	# the menu runs while paused but crafting shouldn't
+	process_mode = Node.PROCESS_MODE_PAUSABLE
+	
 	if (
 		craft_data == null
 		or not HelperFunctions.is_valid_item(craft_data.crafted_item)
@@ -54,18 +57,30 @@ func start_craft() -> void:
 		craft_timer.start()
 
 
-func _cancel_craft() -> void:
+## adds the ingredients of every craft that isnt finished to the storage
+func add_refund_to(storage : Dictionary, show_notif := false) -> void:
 	for requirment : RequirementsTemplate in craft_data.requirements:
 		if requirment == null or not HelperFunctions.is_valid_item(requirment.item):
 			continue
 
 		var refund_amount := requirment.amount * amount
-		HelperFunctions.add_item_to_storage(requirment.item, refund_amount)
-		if item_notif_controller:
+		HelperFunctions.add_item_to_storage(requirment.item, refund_amount, storage)
+		if show_notif and item_notif_controller:
 			item_notif_controller.add_notif(requirment.item, refund_amount)
+
+
+## called on the whole queue when the player leaves the ship or gets overrun
+func refund_and_remove() -> void:
+	add_refund_to(HelperFunctions.get_current_storage())
+	remove_from_group(Global.GROUP_CRAFT_QUEUE)
+	queue_free()
+
+
+func _cancel_craft() -> void:
+	add_refund_to(HelperFunctions.get_current_storage(), true)
 	
 	if crafting_ui:
-		remove_from_group(crafting_ui.GROUP_CRAFT_QUEUE)
+		remove_from_group(Global.GROUP_CRAFT_QUEUE)
 		crafting_ui.queue_next()
 	queue_free()
 
@@ -97,7 +112,7 @@ func _on_timer_timeout() -> void:
 	
 	if amount <= 0:
 		if crafting_ui:
-			remove_from_group(crafting_ui.GROUP_CRAFT_QUEUE)
+			remove_from_group(Global.GROUP_CRAFT_QUEUE)
 			crafting_ui.queue_next()
 		queue_free()
 

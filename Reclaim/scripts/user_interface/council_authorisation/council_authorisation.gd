@@ -15,9 +15,10 @@ const LEVEL_CANGE_TEXT := "Level : %s -> %s"
 const TURRET_TEXT := "Turrets : %s"
 const SECTORS_TEXT := "Sectors : %s"
 const MODULES_TEXT := "Modules : %s"
-const WEAPONS_TEXT := "Weapons : %s"
 const RECIPIES_TEXT := "Recipes : %s"
 const AUTHORISATIONS_TEXT := "Authorisations : %s"
+const STAT_TEXT := "New amount : %s"
+const STAT_CHANGE_TEXT := "Amount : %s -> %s"
 const ADD_CHANGE_FORMAT := ", "
 const MAX_LEVEL_TEXT := "Level : MAX"
 const NO_LEVEL_DATA_TEXT := "Invalid Config"
@@ -135,7 +136,7 @@ func show_authorisation_details(authorisation_data : AuthorisationData) -> void:
 	current_displayed_authorisation = authorisation_data
 	authorisation_name.text = HelperFunctions.get_display_name(authorisation_data.key)
 	authorisation_icon.texture = authorisation_data.get_icon()
-	var authority_level := int(Global.council_authorisations.get(authorisation_data.key, 1))
+	var authority_level := int(Global.council_authorisations.get(authorisation_data.key, 0))
 	Global.council_authorisations[authorisation_data.key] = authority_level
 	_clear_requirement_cells()
 	
@@ -151,6 +152,7 @@ func show_authorisation_details(authorisation_data : AuthorisationData) -> void:
 	var module_unlocks : Array[String]
 	var resource_unlocks : Array[String]
 	var authorisation_unlocks : Array[String]
+	var stat_changes : Array[String]
 	
 	# gets all the unlocks this level of the authorisation gives
 	current_displayed_level = authority_level - 1
@@ -167,7 +169,17 @@ func show_authorisation_details(authorisation_data : AuthorisationData) -> void:
 	var level_unlocks = auth_level_details.unlocks
 	
 	for unlock : UnlockTemplate in level_unlocks:
-		if unlock == null or unlock.unlock_data == null:
+		if unlock == null:
+			continue
+		
+		# stats are only a number so they have no unlock data
+		if unlock.unlock_type == UnlockTemplate.UnlockType.STAT_INCREASE:
+			stat_changes.append(
+				_get_stat_change_text(authorisation_data, authority_level, unlock.stat_value)
+				)
+			continue
+		
+		if unlock.unlock_data == null:
 			continue
 		
 		match unlock.unlock_type:
@@ -209,6 +221,8 @@ func show_authorisation_details(authorisation_data : AuthorisationData) -> void:
 	_append_unlock_text(resource_unlocks, RECIPIES_TEXT, unlock_change_output)
 	_append_unlock_text(authorisation_unlocks, AUTHORISATIONS_TEXT, unlock_change_output)
 	
+	unlock_change_output.append_array(stat_changes)
+	
 	if auth_level_details.cubits > 0:
 		unlock_change_output.append(
 			CUBITS_TEXT % HelperFunctions.comma_number(auth_level_details.cubits)
@@ -244,6 +258,20 @@ func show_authorisation_details(authorisation_data : AuthorisationData) -> void:
 		new_requirment.add_to_group(GROUP_AUTH_REQUIREMENT_CELLS)
 	
 	_check_can_auth()
+
+
+# shows the old and new stat, level 0 has no old stat saved in the data
+func _get_stat_change_text(
+	authorisation_data : AuthorisationData,
+	current_level : int,
+	new_value : int
+) -> String:
+	if current_level > 0:
+		for unlock : UnlockTemplate in authorisation_data.levels[current_level - 1].unlocks:
+			if unlock and unlock.unlock_type == UnlockTemplate.UnlockType.STAT_INCREASE:
+				return STAT_CHANGE_TEXT % [unlock.stat_value, new_value]
+	
+	return STAT_TEXT % new_value
 
 
 func _append_unlock_text(unlock_list: Array, format_text: String, output_array: Array) -> void:
@@ -285,12 +313,12 @@ func authorise() -> void:
 		Global.cubits -= auth_level_details.cubits
 	
 	var key := current_displayed_authorisation.key
-	Global.council_authorisations[key] = int(Global.council_authorisations.get(key, 1)) + 1
+	Global.council_authorisations[key] = int(Global.council_authorisations.get(key, 0)) + 1
 	Global.save_game()
 	
 	_refresh_selection_cells()
 	
-	# If the authorisation that was just upgraded was the ship tier, refresh the visible selection cells
+	# If the ship tier was just upgraded, refresh the visible selection cells
 	if key == auth_ship_tier.key:
 		_refresh_visible_authorisations()
 		
@@ -335,7 +363,7 @@ func _get_next_level_details(authorisation_data: AuthorisationData) -> Authorisa
 	if authorisation_data == null or authorisation_data.key.is_empty():
 		return null
 	
-	var current_level := int(Global.council_authorisations.get(authorisation_data.key, 1))
+	var current_level := int(Global.council_authorisations.get(authorisation_data.key, 0))
 	if current_level >= authorisation_data.max_level:
 		return null
 	

@@ -168,29 +168,60 @@ func open_ui() -> void:
 	if move_tween_playing:
 		return
 	
+	_take_back_selection()
+	_update_weight_bar()
+	
+	_set_open_or_close(true)
+	load_extraction_cells()
+
+
+# takes the remembered selection out of the storage again, limited to what is still there
+func _take_back_selection() -> void:
 	var to_storage: Dictionary = _get_to_storage()
 	var from_storage: Dictionary = _get_from_storage()
 	
 	for tier in to_storage:
-		if not from_storage.has(tier):
-			from_storage[tier] = {}
+		for item_name in to_storage[tier].keys():
+			# items that were renamed or removed can still be in old saves
+			if not DataRegistry.items.has(item_name):
+				to_storage[tier].erase(item_name)
+				continue
 			
-		for item_name in to_storage[tier]:
-			var requested_amount: int = to_storage[tier][item_name]
-			var available_amount: int = from_storage[tier].get(item_name, 0)
+			var item_data : ItemData = DataRegistry.items[item_name]
+			var amount := mini(
+				to_storage[tier][item_name],
+				HelperFunctions.get_item_amount(item_data, from_storage)
+				)
 			
-			if not HelperFunctions.has_item_amount(
-				DataRegistry.items[item_name],
-				requested_amount,
-				from_storage
-			):
-				to_storage[tier][item_name] = available_amount
-				from_storage[tier][item_name] = 0
-			else:
-				from_storage[tier][item_name] = available_amount - requested_amount
+			if amount <= 0:
+				to_storage[tier].erase(item_name)
+				continue
+			
+			to_storage[tier][item_name] = amount
+			HelperFunctions.remove_item_from_storage(item_data, amount, from_storage)
+
+
+# sets the bar to the real weight of everything selected
+func _update_weight_bar() -> void:
+	var selected_weight := 0
+	var selected_items := HelperFunctions.get_item_from_storage(_get_to_storage())
 	
-	_set_open_or_close(true)
-	load_extraction_cells()
+	for item_name in selected_items:
+		if DataRegistry.items.has(item_name):
+			selected_weight += selected_items[item_name] * DataRegistry.items[item_name].weight
+	
+	extraction_bar.value = selected_weight
+
+
+## called when the shield breaks to pack the best items without the player
+func pack_for_forced_extraction() -> void:
+	# a closed menu already gave its selection back, so keeping it would copy the items
+	if not Global.extraction_open:
+		for tier in _get_to_storage():
+			_get_to_storage()[tier].clear()
+		_update_weight_bar()
+	
+	_on_best_value_pressed()
 
 
 func _set_open_or_close(toggle : bool) -> void:
@@ -213,10 +244,13 @@ func load_extraction_cells() -> void:
 		)
 	
 	for item in storage_items:
-		if item in DataRegistry.items:
-			storage_cells[item].update_amount()
-		else:
+		if item not in DataRegistry.items:
 			push_error(ERR_INVALID_ITEM, item)
+	
+	# every cell updates so items that ran out are hidden
+	for item in storage_cells:
+		storage_cells[item].update_amount()
+		extraction_cells[item].update_amount()
 	
 	total_weight.update_weight_label()
 	
@@ -228,10 +262,12 @@ func load_extraction_cells() -> void:
 
 # Extract and Cancel Buttons --------------------------------------------------
 func _on_extract_button_pressed() -> void:
-	close_ui(true)
 	if Global.at_ship:
+		# close_ui() would put the deploying items back on the ship and copy them
+		_set_open_or_close(false)
 		pod.deploy()
 	else:
+		close_ui(true)
 		pod.extract()
 
 
@@ -248,10 +284,8 @@ func move_item(in_storage : bool, move_amount : int, item : ItemData) -> void:
 	var tier_dict: Dictionary = storage_dict.get(item.tier, {})
 	var item_amount = tier_dict.get(item.key, 0)
 	
-	if in_storage:
-		item_amount = _get_from_storage()[item.tier].get(item.key)
-	else:
-		item_amount = _get_to_storage()[item.tier].get(item.key)
+	if item_amount <= 0:
+		return
 	
 	if move_amount > item_amount:
 		move_amount = item_amount
@@ -297,6 +331,7 @@ func move_item(in_storage : bool, move_amount : int, item : ItemData) -> void:
 		extraction_cells[item.key].update_amount()
 		extraction_bar.value -= move_weight
 	
+	total_weight.update_weight_label()
 	weight_label.text = WEIGHT_FORMAT % [int(extraction_bar.value), int(extraction_bar.max_value)]
 
 
@@ -343,6 +378,8 @@ func _on_best_value_pressed() -> void:
 func _on_clear_selection_pressed() -> void:
 	var items = HelperFunctions.get_item_from_storage(_get_to_storage())
 	for item in items:
+		if not DataRegistry.items.has(item):
+			continue
 		move_item(false, MAX_MOVE_AMOUNT_NUMBER, DataRegistry.items[item])
 
 
@@ -350,6 +387,8 @@ func get_item_array() -> Array[Dictionary]:
 	var sector_items = HelperFunctions.get_item_from_storage(_get_from_storage())
 	var item_list : Array[Dictionary]
 	for item in sector_items:
+		if not DataRegistry.items.has(item):
+			continue
 		var item_data : ItemData = DataRegistry.items[item]
 		item_list.append({
 			ITEM_KEY : item,
@@ -419,6 +458,7 @@ func move_over_items(item_array : Array[Dictionary]) -> void:
 		storage_cells[item_data.key].update_amount()
 		extraction_cells[item_data.key].update_amount()
 	
+	total_weight.update_weight_label()
 	weight_label.text = WEIGHT_FORMAT % [int(extraction_bar.value), int(extraction_bar.max_value)]
 
 

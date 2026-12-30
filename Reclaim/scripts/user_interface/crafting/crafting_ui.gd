@@ -25,7 +25,6 @@ const INACTIVE_RESOURCE_TAB := preload("res://2d_assets/crafting/inactive_resour
 
 # Groups
 const GROUP_CRAFT_CELLS := &"craft_cells"
-const GROUP_CRAFT_QUEUE := &"craft_queue_items"
 const GROUP_CRAFTING_REQUIREMENT_CELLS := &"crafting_requirment_cells"
 const GROUP_PLAYER := &"player"
 
@@ -179,7 +178,9 @@ func _set_open_or_close(toggle : bool) -> void:
 func craft(from_cell = false) -> void:
 	var craft_data : CraftData = current_displayed_requirments
 	
-	if not can_craft_current or not current_displayed_requirments:
+	# a double click only crafts one, so the selected multiplier doesn't matter
+	var can_craft := _can_craft(craft_data) if from_cell else can_craft_current
+	if not can_craft or not current_displayed_requirments:
 		return
 	if player == null or player.item_notif_controller == null:
 		return
@@ -209,7 +210,7 @@ func craft(from_cell = false) -> void:
 
 # Creates a new craft queue or adds to the last if the same
 func _queue_craft(craft_data : CraftData, craft_amount : int) -> void:
-	var queued_items: Array = get_tree().get_nodes_in_group(GROUP_CRAFT_QUEUE)
+	var queued_items: Array = get_tree().get_nodes_in_group(Global.GROUP_CRAFT_QUEUE)
 	
 	if queued_items:
 		var last_item := queued_items.back() as CraftQueueItem
@@ -227,7 +228,7 @@ func _queue_craft(craft_data : CraftData, craft_amount : int) -> void:
 	new_queue_item.crafting_ui = self
 	new_queue_item.item_notif_controller = player.item_notif_controller
 	
-	new_queue_item.add_to_group(GROUP_CRAFT_QUEUE)
+	new_queue_item.add_to_group(Global.GROUP_CRAFT_QUEUE)
 	craft_queue_vbox.add_child(new_queue_item)
 	
 	if queued_items.is_empty() or queued_items[0].is_queued_for_deletion():
@@ -236,7 +237,7 @@ func _queue_craft(craft_data : CraftData, craft_amount : int) -> void:
 
 # Checks if the removed or finished item is in first slot and then starts the next if there is one
 func queue_next() -> void:
-	var queued_items : Array = get_tree().get_nodes_in_group(GROUP_CRAFT_QUEUE)
+	var queued_items : Array = get_tree().get_nodes_in_group(Global.GROUP_CRAFT_QUEUE)
 	
 	update_crafting_display()
 	
@@ -293,7 +294,7 @@ func load_crafting() -> void:
 		new_craft_cell.crafting_menu = self
 		section.hflow.add_child(new_craft_cell)
 		
-		ship_tier_requirments[level][recipe.crafted_item.key] = new_craft_cell
+		ship_tier_requirments[level][recipe.key] = new_craft_cell
 	
 	_update_craft_cell_visibility()
 
@@ -320,7 +321,7 @@ func update_crafting_display() -> void:
 	# gets all the cells to check if there is enough and highlights craft button
 	can_craft_current = true
 	
-	if get_tree().get_nodes_in_group(GROUP_CRAFT_QUEUE).size() > MAX_CRAFT_QUEUE:
+	if get_tree().get_nodes_in_group(Global.GROUP_CRAFT_QUEUE).size() > MAX_CRAFT_QUEUE:
 		can_craft_current = false
 	
 	if can_craft_current:
@@ -361,7 +362,7 @@ func _can_craft(craft_data : CraftData) -> bool:
 	if not _is_valid_recipe(craft_data):
 		return false
 	
-	if get_tree().get_nodes_in_group(GROUP_CRAFT_QUEUE).size() > MAX_CRAFT_QUEUE:
+	if get_tree().get_nodes_in_group(Global.GROUP_CRAFT_QUEUE).size() > MAX_CRAFT_QUEUE:
 		return false
 	
 	for requirment : RequirementsTemplate in craft_data.requirements:
@@ -386,7 +387,7 @@ func display_requirements_for(craft_data : CraftData, can_craft : bool) -> void:
 	image_background.add_theme_stylebox_override(PANEL_OVERRIDE_KEY, style)
 	
 	match craft_data.crafted_item.type:
-		Global.ItemType.RESOURCES:
+		Global.ItemType.RESOURCES, Global.ItemType.BASE:
 			show_stat_labels([amount_stat, craft_time_stat])
 			amount_stat.text = AMOUNT_LABEL_PREFIX + str(craft_data.craft_amount)
 			craft_time_stat.text = CRAFT_TIME_LABEL_PREFIX + str(craft_data.craft_time)

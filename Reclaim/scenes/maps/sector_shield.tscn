@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://bsf5b7ordla2o"]
+
+[ext_resource type="Script" uid="uid://b03p5xisdih3g" path="res://scripts/maps/sector_shield.gd" id="1_n3gv3"]
+[ext_resource type="Resource" uid="uid://cndf0et3hdo8s" path="res://data/authorisation/shield_strength.tres" id="2_7pnfx"]
+[ext_resource type="Material" uid="uid://xekfk3bvcvwr" path="res://advanced_visuals/shader_materials/shield_shader.tres" id="2_68m1w"]
+[ext_resource type="PackedScene" uid="uid://c6q58efe0i7xg" path="res://scenes/user_interface/game_play/run_ui.tscn" id="2_ob7rg"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+radius = 27.0
+height = 54.0
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_yf5fn"]
+radius = 26.0
+height = 52.0
+radial_segments = 32
+rings = 16
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(55, 24, 55)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_color = Color(1, 1, 1, 0)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yf5fn"]
+radius = 26.15
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
+radius = 26.5
+
+[node name="sector_sheild" type="Node3D" unique_id=911350069 node_paths=PackedStringArray("run_ui", "overdrive_timer", "heal_timer", "outter_cutoff", "inner_cutoff")]
+script = ExtResource("1_n3gv3")
+run_ui = NodePath("run_ui/run_ui_control")
+overdrive_timer = NodePath("overdrive_timer")
+shield_authorisation = ExtResource("2_7pnfx")
+heal_timer = NodePath("heal_timer")
+outter_cutoff = NodePath("outter/top_build_cutoff2")
+inner_cutoff = NodePath("outter/inner/top_build_cutoff")
+
+[node name="outter" type="CSGMesh3D" parent="." unique_id=270756843]
+mesh = SubResource("SphereMesh_g4v7s")
+material = ExtResource("2_68m1w")
+
+[node name="inner" type="CSGMesh3D" parent="outter" unique_id=318298863]
+operation = 2
+mesh = SubResource("SphereMesh_yf5fn")
+material = ExtResource("2_68m1w")
+
+[node name="top_build_cutoff" type="CSGMesh3D" parent="outter/inner" unique_id=1913904998]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 0)
+visible = false
+operation = 2
+mesh = SubResource("BoxMesh_g4v7s")
+material = SubResource("StandardMaterial3D_57qmd")
+
+[node name="top_build_cutoff2" type="CSGMesh3D" parent="outter" unique_id=662456172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 0)
+visible = false
+operation = 2
+mesh = SubResource("BoxMesh_g4v7s")
+material = SubResource("StandardMaterial3D_57qmd")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=132398147]
+collision_layer = 160
+collision_mask = 0
+metadata/shield = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1091933923]
+shape = SubResource("SphereShape3D_yf5fn")
+
+[node name="shield_area" type="Area3D" parent="." unique_id=296061323]
+collision_layer = 0
+collision_mask = 10
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="shield_area" unique_id=853352657]
+shape = SubResource("SphereShape3D_g4v7s")
+
+[node name="run_ui" type="CanvasLayer" parent="." unique_id=558362362]
+
+[node name="run_ui_control" parent="run_ui" unique_id=1725702450 node_paths=PackedStringArray("shield") instance=ExtResource("2_ob7rg")]
+visible = false
+shield = NodePath("../..")
+
+[node name="heal_timer" type="Timer" parent="." unique_id=1717529869]
+one_shot = true
+
+[node name="overdrive_timer" type="Timer" parent="." unique_id=1421136252]
+wait_time = 10.0
+one_shot = true
+
+[connection signal="body_entered" from="shield_area" to="." method="_on_shield_area_body_entered"]
+[connection signal="body_exited" from="shield_area" to="." method="_on_shield_area_body_exited"]
+[connection signal="timeout" from="heal_timer" to="." method="_on_heal_timer_timeout"]
+[connection signal="timeout" from="overdrive_timer" to="." method="_on_overdrive_timer_timeout"]

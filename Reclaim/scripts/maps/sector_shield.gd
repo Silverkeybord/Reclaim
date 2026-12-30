@@ -33,9 +33,11 @@ var last_top_view := false
 
 func _ready() -> void:
 	var shield_strength_level = Global.council_authorisations[shield_authorisation.key] as int
-	var auth_level := shield_authorisation.levels[shield_strength_level - 1]
-	var shield_health_stat := auth_level.unlocks[SHIELD_HEALTH_STAT_INDEX].stat_value
-	max_shield_health = shield_health_stat
+	# level 0 has no upgrade yet, so it keeps the starting max_shield_health
+	if shield_strength_level > 0:
+		var auth_level := shield_authorisation.levels[shield_strength_level - 1]
+		max_shield_health = auth_level.unlocks[SHIELD_HEALTH_STAT_INDEX].stat_value
+	
 	shield_health = max_shield_health
 	heal_timer.wait_time = heal_interval
 
@@ -48,6 +50,10 @@ func _process(_delta: float) -> void:
 
 
 func hit_shield(damage : float) -> void:
+	# the player is already leaving so the shield can't break anymore
+	if Global.just_extracted:
+		return
+	
 	if shield_health - damage < 0:
 		shield_health = 0
 		if not shield_overdrive:
@@ -111,9 +117,13 @@ func _start_overdrive() -> void:
 
 func _on_overdrive_timer_timeout() -> void:
 	Global.shield_overdrive = false
-	extraction_pod.extraction_ui._on_best_value_pressed()
-	if extraction_pod:
-		extraction_pod.extract()
+	if not extraction_pod or Global.just_extracted:
+		return
+	
+	# unfinished crafts give their ingredients back so they can be packed too
+	get_tree().call_group(Global.GROUP_CRAFT_QUEUE, &"refund_and_remove")
+	extraction_pod.extraction_ui.pack_for_forced_extraction()
+	extraction_pod.extract()
 
 
 # called from player

@@ -20,7 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://hgi3y5catplc" path="res://scenes/user_interface/crafting/recepie_requirment.tscn" id="13_uc2av"]
 [ext_resource type="Script" uid="uid://bb1xlwb46h5mt" path="res://scripts/user_interface/crafting/crafting_selection_vbox.gd" id="14_6uax1"]
 [ext_resource type="StyleBox" uid="uid://oyfwh8cxgij4" path="res://other_assets/styles/base_button_normal.tres" id="15_scvtr"]
-[ext_resource type="PackedScene" uid="uid://dqgjh854m2igs" path="res://scenes/user_interface/items/itemtip.tscn" id="16_6ikml"]
+[ext_resource type="PackedScene" uid="uid://dqgjh854m2igs" path="res://scenes/user_interface/storage/itemtip.tscn" id="16_6ikml"]
 [ext_resource type="StyleBox" uid="uid://p4bumkdahx6n" path="res://other_assets/styles/base_button_pressed.tres" id="16_6uax1"]
 [ext_resource type="StyleBox" uid="uid://bei8nwk31h7e0" path="res://other_assets/styles/menu_box_style.tres" id="16_l0lfu"]
 [ext_resource type="Texture2D" uid="uid://dc6gjbmsycfpy" path="res://2d_assets/crafting/active_resources_tab.png" id="16_p24mb"]
@@ -28,7 +28,7 @@
 [ext_resource type="Texture2D" uid="uid://coam3upv165df" path="res://2d_assets/crafting/pin_icon.png" id="17_v1yep"]
 [ext_resource type="Texture2D" uid="uid://drw8bylgw4adq" path="res://2d_assets/crafting/inactive_turret_tab.png" id="18_l5r13"]
 [ext_resource type="StyleBox" uid="uid://camma701wx4c0" path="res://other_assets/styles/menu_constrast_style.tres" id="21_ich65"]
-[ext_resource type="PackedScene" uid="uid://c2tc5qrfwapl7" path="res://scenes/user_interface/recipe_pinning/recipie_pinning.tscn" id="22_s7ttn"]
+[ext_resource type="PackedScene" uid="uid://c2tc5qrfwapl7" path="res://scenes/user_interface/item_pinning/recipie_pinning.tscn" id="22_s7ttn"]
 [ext_resource type="Texture2D" uid="uid://b7kmmgmk2jsdl" path="res://2d_assets/general/ui_menu_corner.png" id="26_4rw1r"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yf5fn"]

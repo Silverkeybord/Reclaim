@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dbblaaid5dlw5" path="res://2d_assets/general/help_icon.png" id="4_4lsmu"]
 [ext_resource type="Resource" uid="uid://sxaiwhl1wdm5" path="res://data/authorisation/turret_slots.tres" id="4_k3g5x"]
 [ext_resource type="Resource" uid="uid://cndf0et3hdo8s" path="res://data/authorisation/shield_strength.tres" id="5_3mmf5"]
-[ext_resource type="Script" uid="uid://j6u6e0uh2cq3" path="res://scripts/user_interface/help_icon.gd" id="5_xfuvv"]
+[ext_resource type="Script" uid="uid://j6u6e0uh2cq3" path="res://scripts/user_interface/general_ui/help_icon.gd" id="5_xfuvv"]
 [ext_resource type="Resource" uid="uid://bbg08t7gksxei" path="res://data/authorisation/extraction_capacity.tres" id="6_ark3f"]
 [ext_resource type="StyleBox" uid="uid://dacpcfrv5ymbo" path="res://other_assets/styles/base_ui_panels.tres" id="6_sxxsw"]
 [ext_resource type="Resource" uid="uid://blnp5vnqs3x8g" path="res://data/authorisation/deployment_capacity.tres" id="7_gi7q4"]
@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://ddwtebd0mb5j" path="res://2d_assets/council_authorisation/authorise_button.png" id="10_kp0me"]
 [ext_resource type="Resource" uid="uid://d1nsau8ehd8da" path="res://data/authorisation/turret_authorisation.tres" id="10_qbcsg"]
 [ext_resource type="Resource" uid="uid://b1xxpeay7i2si" path="res://data/authorisation/weapon_authorisation.tres" id="11_vqvx6"]
-[ext_resource type="Script" uid="uid://clkeopwsevljj" path="res://scripts/user_interface/expand_buttons.gd" id="11_wgiry"]
+[ext_resource type="Script" uid="uid://clkeopwsevljj" path="res://scripts/user_interface/general_ui/expand_buttons.gd" id="11_wgiry"]
 [ext_resource type="Texture2D" uid="uid://b7kmmgmk2jsdl" path="res://2d_assets/general/ui_menu_corner.png" id="12_bkr6g"]
 [ext_resource type="Resource" uid="uid://dkgto06vml7vc" path="res://data/authorisation/ship_capacity.tres" id="12_u8ayw"]
 

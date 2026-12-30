@@ -1,9 +1,10 @@
 class_name Storage
 extends UserInterfaceMenu
 
-const INVENTORY_CELLS_SCENE: PackedScene = preload("res://scenes/user_interface/storage_cell.tscn")
+const INVENTORY_CELLS_SCENE: PackedScene = preload("res://scenes/user_interface/storage/storage_cell.tscn")
 const SCROLL_AMOUNT: int = 50
 const MIN_SCROLL: int = 0
+const REFRESH_INTERVAL: float = 0.25
 
 const PROP_EXTRACTION_UI := &"extraction_ui"
 const INTERACT_INPUT: StringName = &"interact"
@@ -21,6 +22,7 @@ const HIDE_POS := Vector2(-1280, 0)
 @export var scroll_container: ScrollContainer
 
 var displayed_cells: Dictionary = {}
+var time_since_refresh: float = 0.0
 
 
 func _ready() -> void:
@@ -29,7 +31,13 @@ func _ready() -> void:
 	update_storage()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	# crafts can finish and drops can be picked up while this is open
+	time_since_refresh += delta
+	if time_since_refresh >= REFRESH_INTERVAL:
+		time_since_refresh = 0.0
+		update_storage()
+	
 	if Input.is_action_just_pressed(UserInterfaceMenu.CLOSE_UI_INPUT):
 		close_ui()
 

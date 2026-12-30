@@ -1,0 +1,10 @@
+# Leftovers from interrupted Godot saves
+*.tmp
+
+# Exported games
+builds/
+
+# Empty tool folders
+/state/
+/Reclaim/tmp/
+/Reclaim/.agents/

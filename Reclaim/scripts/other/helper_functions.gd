@@ -191,7 +191,7 @@ static func return_amount_shorthand(value: float) -> String:
 
 	if decimal_point_needed:
 		var tenth: int = roundi(value / (ORDER_OF_MAGNITUDE ** magnitude_divisor) * 10.0)
-		var whole: int = roundi(float(tenth) / 10.0)
+		var whole: int = floori(float(tenth) / 10.0)
 		var remainder: int = tenth % 10
 		if remainder == 0:
 			return str(whole) + suffix
@@ -410,13 +410,3 @@ static func merge_storage(first, second) -> Dictionary:
 	return merged
 
 
-## checks if the inputted storage is empty or if none check the current storage
-static func check_storage_empty(storage: Dictionary = {}) -> bool:
-	if not storage:
-		storage = get_current_storage()
-	
-	for tier in storage:
-		if not (storage[tier] is Dictionary) or not storage[tier].is_empty():
-			return false
-
-	return true

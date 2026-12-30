@@ -51,7 +51,7 @@ Players must risk resources to gain resources. Nothing is gained without investm
 - Modules
 - Crafted equipment
 
-Failure results in total loss. Success results in greater returns.
+Failure loses most of the deployment, because the pod only brings home the best items that fit. Success results in greater returns.
 
 ### 2.3 Reclaiming Territory
 

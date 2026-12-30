@@ -4,9 +4,6 @@ extends Resource
 const NONE_MAT := preload("res://textures_and_materials/items/none.tres")
 const NONE_ITEM := preload("res://2d_assets/items/none.png")
 
-const TRES_TYPE : String = ".tres"
-const PNG_TYPE : String = ".png"
-const SLASH : String = "/"
 
 @export var key : String
 

@@ -4,7 +4,7 @@ extends Control
 const INPUT_SHOW := &"show_pinned_recipes"
 const MAX_PINNED := 3
 const craft_pin_recipe_scene := preload(
-	"res://scenes/user_interface/recipe_pinning/craft_pin_recipe.tscn")
+	"res://scenes/user_interface/item_pinning/craft_pin_recipe.tscn")
 
 #Tween values
 const TWEEN_TIME := 0.15
@@ -70,17 +70,16 @@ func show_or_hide_tween(is_show := true) -> void:
 
 
 func pin_recipe(craft_data : CraftData) -> bool:
-	if (
-		Global.pinned_crafts.size() >= MAX_PINNED or 
-		not craft_data or 
-		not craft_data.crafted_item.key in DataRegistry.items
-	):
+	if not craft_data or not craft_data.crafted_item.key in DataRegistry.items:
 		return false
 	
 	if craft_data in Global.pinned_crafts.keys():
 		Global.pinned_crafts[craft_data].queue_free()
 		Global.pinned_crafts.erase(craft_data)
-		
+	
+	elif Global.pinned_crafts.size() >= MAX_PINNED:
+		return false
+	
 	else:
 		var new_craft_pin : CraftPinRecipe = craft_pin_recipe_scene.instantiate()
 		new_craft_pin.craft_data = craft_data

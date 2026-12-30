@@ -18,23 +18,6 @@ func get_valid_enemies() -> Array[BaseEnemy]:
 	return valid
 
 
-func get_target() -> BaseEnemy:
-	var valid_enemies := get_valid_enemies()
-	if valid_enemies.is_empty():
-		return null
-
-	var target: BaseEnemy = valid_enemies[0]
-	for i in range(1, valid_enemies.size()):
-		var enemy: BaseEnemy = valid_enemies[i]
-		var enemy_distance := global_position.distance_to(enemy.global_position)
-		var target_distance := global_position.distance_to(target.global_position)
-
-		if enemy_distance < target_distance:
-			target = enemy
-
-	return target
-
-
 func _on_body_entered(body: Node3D) -> void:
 	var enemy := body as BaseEnemy
 	

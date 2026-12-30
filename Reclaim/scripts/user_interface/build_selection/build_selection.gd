@@ -57,7 +57,6 @@ var active_cells: Array[BuildSelectionCell] = []
 var build_cells: Dictionary = {}
 
 var moving_cells := false
-var scroll_detections := 0
 var scroll_speed_deduction := 0.0
 var scroll_speed_buffer_active := false
 
@@ -161,6 +160,7 @@ func _input(event: InputEvent) -> void:
 	
 	if (
 		event is InputEventMouseButton and
+		not Global.ui_open and
 		Global.player_mode == Global.PlayerMode.BUILDING and
 		not moving_cells
 	):

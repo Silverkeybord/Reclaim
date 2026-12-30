@@ -4,6 +4,6 @@
 
 [resource]
 script = ExtResource("1_dannn")
-key = "exotic_material "
+key = "exotic_material"
 tier = 5
 metadata/_custom_type_script = "uid://cgqvvu75ctfva"

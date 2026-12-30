@@ -39,4 +39,5 @@ max_level = 5
 levels = Array[ExtResource("1_tciku")]([SubResource("Resource_gvcph"), SubResource("Resource_gv7cp"), SubResource("Resource_l42wx"), SubResource("Resource_lpwqo"), SubResource("Resource_b8jfn")])
 description = "Speeds up crafting"
 required_ship_tier = 2
+disabled = true
 metadata/_custom_type_script = "uid://bd3b7pbajamv4"

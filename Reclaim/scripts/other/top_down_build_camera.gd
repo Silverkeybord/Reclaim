@@ -10,7 +10,7 @@ func _ready() -> void:
 	position.y = height
 
 
-func _process(delta):
+func _process(delta: float) -> void:
 	if not Global.top_down_build_view:
 		return
 	

@@ -6,14 +6,11 @@ const ENEMY_SIZE_FALLBACK : float = 1
 
 const ERR_NO_CLEAR_SPAWNING := "No Clear Spawning : %s"
 
-const SPAWN_MARKERS_GROUP : String = "enemy_spawn_markers"
 
 const ENEMIES_SCENE_FOLDER := "res://scenes/enemies/enemy_scenes/"
 const SLASH_FORMATTING := "/"
 
 const INVALID_SCENE_FOLDER := "Invalid Scene Folder"
-const INVALID_ENEMY_SCENE := "Invalid Enemy Scene"
-const INVALID_ENEMY_WEIGHTS := "Invalid Enemy Weights"
 
 const GROUP_ENEMYS := "enemys"
 
@@ -34,13 +31,7 @@ enum WaveState { SPAWNING, CLEARING, BREATHING, SECTOR_CLEARED }
 
 @export var spawn_nodes : Array[Marker3D]
 
-var spawn_rate_ratio : float # The spawn rate drop-off in terms of time alive
-var spawn_rate : float
 
-var cluster_rate_ratio : float # The cluster decay in terms of time alive
-var cluster_size : int
-var commander_size_ratio : float
-var normal_size_ratio : float
 
 var enemy_scene : PackedScene
 
@@ -88,6 +79,8 @@ func _start_clearing_phase() -> void:
 
 func _start_sector_cleared_phase() -> void:
 	wave_state = WaveState.SECTOR_CLEARED
+	Global.mark_sector_cleared(wave_data.key)
+	
 	if wave_data.clear_spawning:
 		current_spawn_section = wave_data.clear_spawning
 		spawn_timer.start(current_spawn_section.spawn_interval)
@@ -109,7 +102,7 @@ func _process(delta: float) -> void:
 		run_ui.current_state = wave_state
 		run_ui.phase_time_left = phase_timer
 		
-		if wave_state == WaveState.CLEARING:
+		if wave_state == WaveState.CLEARING or wave_state == WaveState.SECTOR_CLEARED:
 			run_ui.enemies_left = get_tree().get_node_count_in_group(GROUP_ENEMYS)
 	
 	# Handle Wave State Machine
@@ -179,7 +172,9 @@ func _on_spawn_timer_timeout() -> void:
 	
 	# Starting next spawn interval
 	if current_spawn_section.end_spawn_rate:
-		var interval_difference = current_spawn_section.end_spawn_rate - current_spawn_section.spawn_interval
+		var interval_difference = (
+			current_spawn_section.end_spawn_rate - current_spawn_section.spawn_interval
+			)
 		var scaleing_spawn_interval = interval_difference * time_ratio
 		
 		spawn_timer.start(current_spawn_section.spawn_interval + scaleing_spawn_interval)

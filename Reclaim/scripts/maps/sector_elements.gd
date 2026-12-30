@@ -34,7 +34,10 @@ const INTERACT_INPUT : StringName = &"interact"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	start_animation(RESET_ANIMATION)
+	# the shield material is shared, so this clears what the last overdrive changed
+	sector_element_animation.play(RESET_ANIMATION)
+	sector_element_animation.advance(0)
+	
 	sector_name_label.text = sector_name
 	sector_name_label.visible = true
 	start_animation(LANDING_ANIMATION)
@@ -56,9 +59,8 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed(INTERACT_INPUT) and Global.major_animation_playing:
-		Global.major_animation_playing = false
-		
 		if sector_element_animation.current_animation == LANDING_ANIMATION:
+			Global.major_animation_playing = false
 			sector_element_animation.play(RESET_ANIMATION)
 			sector_element_animation.stop()
 			
@@ -72,6 +74,7 @@ func _process(_delta: float) -> void:
 			set_process(false)	
 			
 		elif sector_element_animation.current_animation == EXTRACTING_ANIMATION:
+			Global.major_animation_playing = false
 			sector_element_animation.play(RESET_ANIMATION)
 			sector_element_animation.stop()
 			
@@ -101,9 +104,6 @@ func extract_animation() -> void:
 
 
 func start_animation(animation_name : StringName) -> void:
-	if animation_name == RESET_ANIMATION:
-		return
-	
 	if Global.player_mode != Global.PlayerMode.WEAPON:
 		player.force_weapon_mode()
 	
@@ -116,6 +116,7 @@ func start_animation(animation_name : StringName) -> void:
 
 func change_to_ship() -> void:
 	Global.at_ship = true
+	Global.deploy_storage = HelperFunctions.get_clean_storage()
 	get_tree().change_scene_to_packed(SHIP_SCENE)
 
 

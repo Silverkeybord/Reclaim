@@ -24,11 +24,20 @@ func interact() -> void:
 
 
 func deploy() -> void:
+	if deploying:
+		return
+	
 	deploying = true
+	Global.deploying = true
+	# crafts left in the queue would be lost with the ship scene
+	get_tree().call_group(Global.GROUP_CRAFT_QUEUE, &"refund_and_remove")
+	
 	color_rect.visible = true
 	var fade_in_tween = create_tween()
 	fade_in_tween.tween_property(color_rect, PROP_MODULATE, NORMAL_MODULATE, FADE_TIME)
-	Global.sector_storage = Global.deploy_storage
+	
+	# deploy_storage stays as a record of what left the ship until the player is back
+	Global.sector_storage = Global.deploy_storage.duplicate(true)
 	
 	await fade_in_tween.finished
 	color_rect.visible = false
@@ -36,3 +45,4 @@ func deploy() -> void:
 	
 	get_tree().change_scene_to_packed(Global.selected_sector_path)
 	Global.at_ship = false
+	Global.deploying = false

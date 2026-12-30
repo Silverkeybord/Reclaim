@@ -12,6 +12,9 @@ func interact() -> void:
 
 
 func extract() -> void:
+	if Global.just_extracted:
+		return
+	
 	HelperFunctions.set_mouse_captured(true, true)
 	Global.just_extracted = true
 	Global.major_animation_playing = true
