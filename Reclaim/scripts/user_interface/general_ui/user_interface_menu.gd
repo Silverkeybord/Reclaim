@@ -9,6 +9,7 @@ const TWEEN_IN_TIME := 0.5
 @export var is_storage := false
 
 var move_tween_playing := false
+var move_tween : Tween
 
 
 func _enter_tree() -> void:
@@ -38,7 +39,11 @@ func hide_or_show_tween(
 	if is_show:
 		target.visible = true
 	
-	var move_tween = create_tween()
+	# a forced close can happen while the menu is still sliding open
+	if move_tween and move_tween.is_valid():
+		move_tween.kill()
+	
+	move_tween = create_tween()
 	move_tween.set_ignore_time_scale(true)
 	move_tween.set_ease(Tween.EASE_OUT)
 	move_tween.set_trans(Tween.TRANS_CUBIC)

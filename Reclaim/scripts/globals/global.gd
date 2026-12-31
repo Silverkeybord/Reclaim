@@ -264,6 +264,16 @@ func set_time_scale(time_scale := 1.0) -> void:
 	Engine.time_scale = time_scale
 
 
+## Marks every menu as closed and sets normal speed, used when a new scene starts
+func reset_menu_state() -> void:
+	ui_open = false
+	storage_open = false
+	crafting_open = false
+	extraction_open = false
+	authorization_open = false
+	set_time_scale()
+
+
 # =============================================================================
 # SECTOR PROGRESS
 # =============================================================================

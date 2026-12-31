@@ -34,6 +34,8 @@ const INTERACT_INPUT : StringName = &"interact"
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.reset_menu_state()
+	
 	# the shield material is shared, so this clears what the last overdrive changed
 	sector_element_animation.play(RESET_ANIMATION)
 	sector_element_animation.advance(0)

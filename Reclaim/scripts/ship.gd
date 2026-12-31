@@ -3,6 +3,8 @@ extends Node3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Global.reset_menu_state()
+	
 	if Global.just_extracted:
 		Global.just_extracted = false
 		_move_extract_storage_to_ship()

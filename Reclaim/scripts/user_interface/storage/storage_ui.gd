@@ -114,8 +114,8 @@ func open_ui() -> void:
 	update_storage()
 
 
-func close_ui() -> void:
-	if move_tween_playing:
+func close_ui(forced := false) -> void:
+	if move_tween_playing and not forced:
 		return
 	
 	_set_open_or_close(false)

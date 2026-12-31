@@ -23,9 +23,13 @@ const MAX_SCALE := 4
 @export var damage: float
 
 
+# also runs when a scene change removes the number, so it never stays counted
+func _exit_tree() -> void:
+	HelperFunctions.damage_indications = maxi(HelperFunctions.damage_indications - 1, 0)
+
+
 func init() -> void:
 	if damage <= 0.0 or animation_player == null:
-		HelperFunctions.damage_indications = maxi(HelperFunctions.damage_indications - 1, 0)
 		queue_free()
 		return
 
@@ -66,5 +70,4 @@ func init() -> void:
 	animation_player.play(FADE_OUT_ANIMATION_NAME)
 	
 	await animation_player.animation_finished
-	HelperFunctions.damage_indications = maxi(HelperFunctions.damage_indications - 1, 0)
 	queue_free()

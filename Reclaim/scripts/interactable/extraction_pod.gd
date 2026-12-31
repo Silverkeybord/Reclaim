@@ -20,12 +20,13 @@ func extract() -> void:
 	Global.major_animation_playing = true
 	Global.sector_storage = HelperFunctions.get_clean_storage()
 	 
+	# forced, because a menu that is still sliding open would refuse to close
 	if Global.ui_open:
 		if Global.storage_open:
-			storage_container.storage_ui.close_ui()
+			storage_container.storage_ui.close_ui(true)
 		if Global.crafting_open:
-			crafting_table.crafting_ui.close_ui()
+			crafting_table.crafting_ui.close_ui(true)
 		if Global.extraction_open:
-			extraction_ui.close_ui()
+			extraction_ui.close_ui(true)
 	
 	sector_elements.extract_animation()

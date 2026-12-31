@@ -151,8 +151,8 @@ func open_ui() -> void:
 	update_crafting_display()
 
 
-func close_ui() -> void:
-	if move_tween_playing:
+func close_ui(forced := false) -> void:
+	if move_tween_playing and not forced:
 		return
 	
 	_set_open_or_close(false)
@@ -268,7 +268,7 @@ func load_crafting() -> void:
 			push_error(ERR_INVALID_SHIP_TIER % recipe_key)
 			continue
 			
-		if level >= auth_ship_tier.max_level:
+		if level > auth_ship_tier.max_level:
 			continue
 			
 		var item_type = recipe.crafted_item.type

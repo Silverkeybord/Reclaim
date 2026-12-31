@@ -11,6 +11,11 @@ const MIN_LIFE := 1.5
 const FADE_TIME := 0.5
 
 
+# also runs when a scene change removes the number, so it never stays counted
+func _exit_tree() -> void:
+	HelperFunctions.damage_indications = maxi(HelperFunctions.damage_indications - 1, 0)
+
+
 func setup(label_text: String, is_damage: bool) -> void:
 	HelperFunctions.damage_indications += 1
 	
@@ -43,5 +48,4 @@ func setup(label_text: String, is_damage: bool) -> void:
 	
 	await get_tree().create_timer(FADE_TIME).timeout
 	
-	HelperFunctions.damage_indications = maxi(HelperFunctions.damage_indications - 1, 0)
 	queue_free()

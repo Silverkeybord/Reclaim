@@ -48,6 +48,8 @@ var phase_timer: float = 0.0
 
 func _ready() -> void:
 	set_process(false)
+	# enemies left behind in the last sector are gone, so they can't count anymore
+	Global.enemies = 0
 
 
 # called from sector elements after animation is finished or skipped
@@ -136,6 +138,9 @@ func _on_spawn_timer_timeout() -> void:
 	# calculate dynamic values based on active run time
 	var time_ratio : float = get_time_ratio()
 	
+	# starts before the limit check, so spawning carries on once there is room again
+	_start_next_spawn_interval(time_ratio)
+	
 	if Global.enemies >= Global.MAX_SPHERES:
 		return
 	
@@ -169,8 +174,10 @@ func _on_spawn_timer_timeout() -> void:
 		# normal enemies spawning
 		for x in range(spawn_amount):
 			spawn_enemy(center_enemy_spawn)
-	
-	# Starting next spawn interval
+
+
+# Restarts the spawn timer, scaled to how far through the wave it is
+func _start_next_spawn_interval(time_ratio : float) -> void:
 	if current_spawn_section.end_spawn_rate:
 		var interval_difference = (
 			current_spawn_section.end_spawn_rate - current_spawn_section.spawn_interval
