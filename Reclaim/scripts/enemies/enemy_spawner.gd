@@ -42,6 +42,8 @@ var current_spawn_index : int = 0
 # Wave management variables
 var wave_state: int = WaveState.BREATHING
 var phase_timer: float = 0.0
+## the tutorial sets this so no enemies come while the player learns to build
+var waves_held := false
 
 @onready var enemy_scenes := get_enemy_scenes()
 
@@ -106,6 +108,9 @@ func _process(delta: float) -> void:
 		
 		if wave_state == WaveState.CLEARING or wave_state == WaveState.SECTOR_CLEARED:
 			run_ui.enemies_left = get_tree().get_node_count_in_group(GROUP_ENEMYS)
+	
+	if waves_held:
+		return
 	
 	# Handle Wave State Machine
 	match wave_state:

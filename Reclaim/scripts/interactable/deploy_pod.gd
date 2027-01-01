@@ -1,6 +1,11 @@
 class_name DeployPod
 extends StaticBody3D
 
+const SHIP_TIER_AUTHORISATION : AuthorisationData = preload(
+	"res://data/authorisation/ship_tier.tres"
+	)
+const METHOD_FLASH_OBJECTIVE : StringName = &"flash_objective"
+
 const FADE_TIME := 0.5
 const NORMAL_MODULATE := Color(1, 1, 1, 1)
 const HIDDEN_MODULATE := Color(1, 1, 1, 0)
@@ -15,12 +20,29 @@ var deploying: bool = false
 func interact() -> void:
 	if deploying:
 		return
+	
+	# ship tier 1 is what unlocks the first sector
+	if int(Global.council_authorisations.get(SHIP_TIER_AUTHORISATION.key, 0)) <= 0:
+		get_tree().call_group(TutorialHandeler.GROUP_TUTORIAL, METHOD_FLASH_OBJECTIVE)
+		return
+	
 	if Global.first_play:
 		Global.first_play = false
+		_pack_starter_resources()
 		deploy()
 	else:
 		Global.save_game()
 		deploy_ui.open_ui()
+
+
+# packed like a normal loadout, so quitting in the first run doesn't lose them
+func _pack_starter_resources() -> void:
+	for item_key : String in Global.STARTER_RESOURCES:
+		HelperFunctions.add_item_to_storage(
+			DataRegistry.items.get(item_key),
+			Global.STARTER_RESOURCES[item_key],
+			Global.deploy_storage
+			)
 
 
 func deploy() -> void:

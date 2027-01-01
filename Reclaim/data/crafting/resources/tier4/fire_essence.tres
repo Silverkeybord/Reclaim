@@ -35,3 +35,4 @@ required_ship_tier = 5
 requirements = Array[ExtResource("req_script")]([SubResource("req_0"), SubResource("req_1"), SubResource("req_2"), SubResource("req_3")])
 crafted_item = ExtResource("crafted")
 description = "HOT HOT HOT. does burn stuff and is HOT."
+craft_time = 3.0

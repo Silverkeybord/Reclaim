@@ -36,3 +36,4 @@ requirements = Array[ExtResource("req_script")]([SubResource("req_0"), SubResour
 crafted_item = ExtResource("crafted")
 craft_amount = 3
 description = "Core for all elemental resources. Common in life rich areas"
+craft_time = 1.0

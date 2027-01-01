@@ -88,10 +88,6 @@ func _process(delta: float) -> void:
 		# the drop moves in physics steps, so on fast monitors one frame is too short to reach
 		var step_time := maxf(delta, get_physics_process_delta_time())
 		if global_position.distance_to(player.global_position) <= speed * step_time:
-			# tutorial dirt function
-			if tutorial_dirt and Global.tutorial_stage == 0:
-				Global.tutorial_stage = 1
-			
 			# snaps to the player and deletes once its basically collected
 			global_position = player.global_position
 			linear_velocity = Vector3.ZERO

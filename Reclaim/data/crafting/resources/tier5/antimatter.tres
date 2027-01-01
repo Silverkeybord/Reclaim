@@ -23,3 +23,4 @@ required_ship_tier = 7
 requirements = Array[ExtResource("req_script")]([SubResource("req_0"), SubResource("req_1")])
 crafted_item = ExtResource("crafted")
 description = "Antimatter = Cubits yippe. Used to fule the most powerful of weapons"
+craft_time = 15.0

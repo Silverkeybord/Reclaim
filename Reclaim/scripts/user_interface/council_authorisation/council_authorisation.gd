@@ -24,6 +24,7 @@ const MAX_LEVEL_TEXT := "Level : MAX"
 const NO_LEVEL_DATA_TEXT := "Invalid Config"
 const NO_UNLOCKS_TEXT := "No additional unlocks"
 const CUBITS_TEXT := "Cubits: %s"
+const REQUIRED_SECTOR_TEXT := "Beat %s first!"
 const NA_LEVEL_TEXT := "Level : "
 const NA_DETAILS_TEXT := "Details"
 
@@ -228,6 +229,13 @@ func show_authorisation_details(authorisation_data : AuthorisationData) -> void:
 			CUBITS_TEXT % HelperFunctions.comma_number(auth_level_details.cubits)
 			)
 	
+	if not _is_required_sector_beaten(auth_level_details):
+		unlock_change_output.append(
+			REQUIRED_SECTOR_TEXT % HelperFunctions.get_display_name(
+				auth_level_details.required_sector.key
+				)
+			)
+	
 	unlock_change_label.text = ("\n".join(
 		unlock_change_output) 
 		if not unlock_change_output.is_empty() else 
@@ -347,6 +355,9 @@ func _can_authorise(auth_level_details: AuthorisationLevel) -> bool:
 	if auth_level_details.cubits > Global.cubits:
 		return false
 	
+	if not _is_required_sector_beaten(auth_level_details):
+		return false
+	
 	for requirement : RequirementsTemplate in auth_level_details.requirments:
 		if (
 			requirement == null
@@ -357,6 +368,12 @@ func _can_authorise(auth_level_details: AuthorisationLevel) -> bool:
 			return false
 	
 	return true
+
+
+func _is_required_sector_beaten(auth_level_details: AuthorisationLevel) -> bool:
+	if auth_level_details.required_sector == null:
+		return true
+	return auth_level_details.required_sector.key in Global.cleared_sectors
 
 
 func _get_next_level_details(authorisation_data: AuthorisationData) -> AuthorisationLevel:

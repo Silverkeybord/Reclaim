@@ -25,4 +25,5 @@ required_ship_tier = 6
 requirements = Array[ExtResource("2_mnve6")]([SubResource("Resource_1ob13"), SubResource("Resource_cxsxf")])
 crafted_item = ExtResource("1_2mu6e")
 description = "This might be shocking"
+craft_time = 4.0
 metadata/_custom_type_script = "uid://hps2ehio5s7l"

@@ -11,6 +11,7 @@
 [ext_resource type="Shader" uid="uid://dukm7cbf21osx" path="res://advanced_visuals/shaders/top_build_mode.gdshader" id="5_1cy1v"]
 [ext_resource type="PackedScene" uid="uid://bsf5b7ordla2o" path="res://scenes/maps/sector_shield.tscn" id="5_6wesj"]
 [ext_resource type="FontFile" uid="uid://diyn7dgnn7yw2" path="res://other_assets/fonts/just_sans/JUST Sans ExBold.otf" id="8_5fyte"]
+[ext_resource type="PackedScene" uid="uid://c4wy018vd3ldc" path="res://scenes/tutorial/tutorial_handeler.tscn" id="10_tutor"]
 [ext_resource type="LabelSettings" uid="uid://did6nhlhj082r" path="res://other_assets/label_settings/help_text.tres" id="9_dayam"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_g4v7s"]
@@ -972,5 +973,11 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+
+[node name="tutorial_handeler" parent="." unique_id=186353522 node_paths=PackedStringArray("sector_elements", "crafting_table", "extraction_pod", "turret_grid") instance=ExtResource("10_tutor")]
+sector_elements = NodePath("..")
+crafting_table = NodePath("../crafting_table")
+extraction_pod = NodePath("../extraction_pod")
+turret_grid = NodePath("../turret_grid")
 
 [connection signal="animation_finished" from="sector_elements_animations" to="." method="_on_sector_elements_animations_animation_finished"]

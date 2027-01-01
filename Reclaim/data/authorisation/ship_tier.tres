@@ -96,6 +96,7 @@ metadata/_custom_type_script = "uid://cd702x671kf7o"
 [sub_resource type="Resource" id="Resource_q50c0"]
 script = ExtResource("1_s7wpj")
 requirments = Array[ExtResource("2_fx25p")]([SubResource("Resource_4mme5"), SubResource("Resource_qi5sc"), SubResource("Resource_yqiwd"), SubResource("Resource_afugk"), SubResource("Resource_rxs75"), SubResource("Resource_omuvv")])
+required_sector = ExtResource("4_qk3uq")
 unlocks = Array[ExtResource("3_36457")]([SubResource("Resource_b8akh"), SubResource("Resource_yduy7")])
 metadata/_custom_type_script = "uid://bfg6owh4kyadi"
 

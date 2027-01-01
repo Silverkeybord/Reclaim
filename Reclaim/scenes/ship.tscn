@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://p33w1llwyou3" path="res://scenes/interactable/authorisation_table.tscn" id="3_w1oif"]
 [ext_resource type="PackedScene" uid="uid://br62cm1gllm1" path="res://scenes/interactable/deploy_pod.tscn" id="4_m75ec"]
 [ext_resource type="PackedScene" uid="uid://dy5epdlb81c0u" path="res://scenes/interactable/storage_container.tscn" id="5_io440"]
-[ext_resource type="PackedScene" uid="uid://onj6y7orkvbw" path="res://scenes/tutorial/tutorial_arrow.tscn" id="7_3m36u"]
+[ext_resource type="PackedScene" uid="uid://c4wy018vd3ldc" path="res://scenes/tutorial/tutorial_handeler.tscn" id="7_3m36u"]
 [ext_resource type="PackedScene" uid="uid://ssidxe3b4anh" path="res://scenes/tutorial/tutorial_dirt.tscn" id="8_8qiel"]
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_m75ec"]
@@ -61,8 +61,10 @@ metadata/_edit_lock_ = true
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5.98608, 0.009203434, 7.7906218)
 metadata/_edit_lock_ = true
 
-[node name="TutorialArrow" parent="." unique_id=1145567560 instance=ExtResource("7_3m36u")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.638191, 2.5856237, -7.174856)
-
 [node name="tutorial_dirt" parent="." unique_id=2042602159 instance=ExtResource("8_8qiel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.682667, 0.36910987, -7.0836973)
+
+[node name="tutorial_handeler" parent="." unique_id=186353522 node_paths=PackedStringArray("tutorial_dirt", "authorisation_table", "deploy_pod") instance=ExtResource("7_3m36u")]
+tutorial_dirt = NodePath("../tutorial_dirt")
+authorisation_table = NodePath("../research_table")
+deploy_pod = NodePath("../deploy_pod")

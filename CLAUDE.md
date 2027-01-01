@@ -14,7 +14,7 @@ It began as a school project and is now a personal one. **The goal is to finish 
 
 ## Current objective: the tutorial
 
-**As of 30 Dec 2026 the owner has only approved fixing bugs that block the tutorial.** Building the tutorial flow itself needs their go-ahead first. Delete this paragraph once they give it.
+The flow is built (1 Jan 2027) but has not been playtested by a person yet.
 
 Target flow, about 15 minutes in total:
 
@@ -31,21 +31,21 @@ Target flow, about 15 minutes in total:
 11. Upgrade ship tier to level 2
 12. Unlock all the basic crafting. Tutorial done.
 
-### What exists so far
+### How it works
 
-- `scripts/other/tutorial_handeler.gd` has a `Stage` enum and exports but no logic. Its scene isn't placed in `ship.tscn`.
-- `ship.tscn` already contains the glowing dirt and a `TutorialArrow` above it. Both appear on every ship visit, not only the first.
-- `Global` saves and loads `tutorial_stage`, `cleared_tutorial` and `first_play`.
-- `deploy_pod.gd` skips the loadout screen when `first_play` is true. It doesn't check that ship tier 1 was unlocked.
+- `scripts/other/tutorial_handeler.gd` runs it. The same scene is placed in `ship.tscn` and `sector_elements.tscn`, and shows the objective panel and the arrow.
+- Each step is a `Stage`. The number is saved as `Global.tutorial_stage`, so add new stages with care: changing the order changes what old saves mean.
+- Every frame it checks what the player has really done (items, ship tier, builds, cleared sectors) instead of waiting for signals, so it can't miss a step and old saves catch up by themselves.
+- All the text the player reads is in the `TEXT_` constants at the top.
+- The dirt is removed from the ship once the stage is past `DIRT`, so it can't be farmed.
+- The first deploy packs `Global.STARTER_RESOURCES`, exactly enough for a plate and a single turret.
+- On that run `EnemySpawner.waves_held` keeps enemies away until a turret is placed, or for 3 minutes at most.
+- The deploy pod stays locked until ship tier 1. Ship tier 2 needs Remote Island beaten (`required_sector` in `AuthorisationLevel`).
+- Being overrun is not forced. The stage just waits until Remote Island is beaten.
 
-### Problems that will get in the tutorial's way
+### Still to check
 
-Found by reading the code, not by running the game. Confirm each one before fixing it, and remove it from this list once fixed.
-
-- **The dirt never advances the tutorial.** `drop.gd` waits for `tutorial_stage == 0`, but `Global.tutorial_stage` starts at 1.
-- **Beating a sector doesn't unlock anything.** It is saved in `Global.cleared_sectors`, but nothing reads that yet. Ship tier 2 is meant to need Remote Island cleared.
-- **The free dirt comes back.** The tutorial dirt is there on every ship visit, so it gives 1 free dirt each time.
-- **Remote Island is long.** Its five waves take about 7 minutes before counting time spent clearing leftover enemies, and the player is meant to visit more than once inside 15 minutes.
+- **Length.** Remote Island's five waves take about 7 minutes before counting leftover enemies, and the player is meant to visit more than once inside 15 minutes.
 
 ## Running it
 

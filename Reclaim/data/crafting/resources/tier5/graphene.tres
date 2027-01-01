@@ -40,4 +40,5 @@ requirements = Array[ExtResource("1_req")]([SubResource("Resource_llqo7"), SubRe
 crafted_item = ExtResource("3_item")
 craft_amount = 2
 description = "Very durable, Very light, Very good."
+craft_time = 6.0
 metadata/_custom_type_script = "uid://hps2ehio5s7l"

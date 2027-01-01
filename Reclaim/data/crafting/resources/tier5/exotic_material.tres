@@ -54,3 +54,4 @@ requirements = Array[ExtResource("req_script")]([SubResource("req_0"), SubResour
 crafted_item = ExtResource("crafted")
 craft_amount = 2
 description = "Made from an asortment of materials. Dont exactly know how it come together."
+craft_time = 12.0

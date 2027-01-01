@@ -150,12 +150,13 @@ const TIER_CONFIG: Dictionary = {
 	}
 }
 
+# packed for the first ever run, enough to craft one plate and one single turret
 const STARTER_RESOURCES := {
-	"dirt" : 8,
-	"clay" : 10,
-	"rock" : 15,
-	"sand" : 12,
-	"flint" : 2,
+	"dirt" : 10,
+	"clay" : 20,
+	"rock" : 26,
+	"sand" : 26,
+	"flint" : 3,
 	"scrap" : 5,
 }
 
@@ -177,7 +178,8 @@ var top_down_build_view: bool = false
 var deploying := false
 
 # TUTORIAL RELATED ---------------------------------------------------------
-var tutorial_stage := 1
+## a stage from TutorialHandeler.Stage
+var tutorial_stage := 0
 var cleared_tutorial := false
 var first_play := true
 

@@ -1,6 +1,37 @@
 [gd_scene format=3 uid="uid://c4wy018vd3ldc"]
 
 [ext_resource type="Script" uid="uid://cqxj4d0uxwp8f" path="res://scripts/other/tutorial_handeler.gd" id="1_yaeln"]
+[ext_resource type="PackedScene" uid="uid://onj6y7orkvbw" path="res://scenes/tutorial/tutorial_arrow.tscn" id="2_arrow"]
+[ext_resource type="Resource" uid="uid://du0hy78wnfmij" path="res://data/authorisation/ship_tier.tres" id="3_tier"]
+[ext_resource type="StyleBox" uid="uid://dacpcfrv5ymbo" path="res://other_assets/styles/base_ui_panels.tres" id="4_panel"]
+[ext_resource type="LabelSettings" uid="uid://bgvc5k57qsgaq" path="res://other_assets/label_settings/basic_text.tres" id="5_text"]
 
-[node name="tutorial_handeler" type="Node" unique_id=186353522]
+[node name="tutorial_handeler" type="Node" unique_id=186353522 node_paths=PackedStringArray("objective_panel", "objective_label")]
 script = ExtResource("1_yaeln")
+scene_indicator_arrow = ExtResource("2_arrow")
+auth_ship_tier = ExtResource("3_tier")
+objective_panel = NodePath("CanvasLayer/objective_panel")
+objective_label = NodePath("CanvasLayer/objective_panel/MarginContainer/objective_label")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=186353601]
+layer = 3
+
+[node name="objective_panel" type="PanelContainer" parent="CanvasLayer" unique_id=186353602]
+offset_left = 16.0
+offset_top = 44.0
+offset_right = 36.0
+offset_bottom = 64.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("4_panel")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/objective_panel" unique_id=186353603]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="objective_label" type="Label" parent="CanvasLayer/objective_panel/MarginContainer" unique_id=186353604]
+layout_mode = 2
+label_settings = ExtResource("5_text")
